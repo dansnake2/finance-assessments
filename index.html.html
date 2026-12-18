@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FinPrep">
+<meta name="theme-color" id="meta-theme-color" content="#f8fafc">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='800' fill='white'%3EFP%3C/text%3E%3C/svg%3E">
+<title>FinPrep Numerical — iPhone-Ready Edition</title>
+<style>
+:root{
+  --bg:#f8fafc;--card:#ffffff;--sub:#f1f5f9;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;
+  --acc:#4f46e5;--acc-s:#eef2ff;--ok:#059669;--ok-s:#ecfdf5;--bad:#dc2626;--bad-s:#fef2f2;
+  --warn:#b45309;--warn-s:#fffbeb;--pur:#7c3aed;--pur-s:#f5f3ff;--teal:#0d9488;--teal-s:#f0fdfa;
+  --shadow:0 4px 16px rgba(15,23,42,.07);--r:14px;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+}
+[data-theme="dark"]{
+  --bg:#0b1120;--card:#111827;--sub:#1e293b;--line:#334155;--ink:#f1f5f9;--muted:#94a3b8;
+  --acc:#818cf8;--acc-s:#1e1b4b;--ok:#34d399;--ok-s:#064e3b;--bad:#f87171;--bad-s:#450a0a;
+  --warn:#fbbf24;--warn-s:#451a03;--pur:#c084fc;--pur-s:#2e1065;--teal:#2dd4bf;--teal-s:#042f2e;
+  --shadow:0 6px 20px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.48;-webkit-text-size-adjust:100%;overflow-x:clip;
+  min-height:100vh;min-height:100dvh;
+}
+button,a,select,input,textarea,.opt,.pill,.tab-btn,.calc-k{touch-action:manipulation;font-family:inherit;}
+input,select,textarea{
+  font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);
+  border-radius:10px;padding:10px 12px;min-height:44px;max-width:100%;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);}
+.kbd{
+  display:inline-block;padding:1px 5px;font-size:10px;font-weight:700;
+  border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;
+  background:var(--sub);color:var(--muted);margin-left:4px;font-family:ui-monospace,monospace;
+}
+@media (hover:none) and (pointer:coarse){.kbd,.desk-only{display:none!important;}}
+
+/* Header & Navigation */
+.topbar{
+  position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--line);
+  padding:calc(var(--sat) + 8px) calc(var(--sar) + 12px) 8px calc(var(--sal) + 12px);
+}
+.topbar-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:-.02em;white-space:nowrap;}
+.logo{
+  width:32px;height:32px;border-radius:9px;background:var(--acc);color:#fff;
+  display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0;
+}
+.desk-nav{display:flex;gap:4px;}
+.tab-btn{
+  border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;
+  padding:8px 12px;border-radius:9px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:5px;
+}
+.tab-btn.active{background:var(--acc-s);color:var(--acc);}
+.top-actions{display:flex;gap:6px;align-items:center;}
+.icon-btn{
+  min-width:44px;height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--sub);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+.icon-btn.on{background:var(--acc-s);border-color:var(--acc);color:var(--acc);}
+
+/* Main Container */
+.wrap{
+  max-width:1060px;margin:0 auto;
+  padding:14px calc(var(--sar) + 12px) calc(var(--sab) + 28px) calc(var(--sal) + 12px);
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;box-shadow:var(--shadow);margin-bottom:14px;
+}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.between{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+@media (max-width:768px){
+  .desk-nav{display:none;}
+  .wrap{padding-bottom:calc(var(--sab) + 88px);}
+  .grid2,.grid3{grid-template-columns:1fr;}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr));}
+  input,select,textarea{font-size:16px!important;}
+}
+
+/* Mobile Bottom Nav */
+.bot-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:45;
+  background:var(--card);border-top:1px solid var(--line);
+  padding:6px calc(var(--sar) + 4px) calc(var(--sab) + 6px) calc(var(--sal) + 4px);
+}
+@media (max-width:768px){
+  .bot-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;}
+}
+.bot-btn{
+  border:0;background:transparent;color:var(--muted);border-radius:10px;padding:6px 2px;
+  min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;font-size:10.5px;font-weight:700;cursor:pointer;
+}
+.bot-btn svg{width:20px;height:20px;}
+.bot-btn.active{color:var(--acc);background:var(--acc-s);}
+
+/* Scrollable Pill Strips */
+.scroll-strip{
+  display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:none;
+}
+.scroll-strip::-webkit-scrollbar{display:none;}
+.pill{
+  flex-shrink:0;scroll-snap-align:start;min-height:44px;padding:0 13px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--muted);
+  font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.pill.active{background:var(--acc);border-color:var(--acc);color:#fff;}
+.pill.bs.active{background:var(--pur);border-color:var(--pur);}
+.q-strip{display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0;}
+.qp{
+  min-width:38px;height:38px;flex-shrink:0;border-radius:8px;border:1px solid var(--line);
+  background:var(--sub);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;
+}
+.qp.cur{border:2px solid var(--acc);background:var(--acc-s);color:var(--acc);}
+.qp.ok{background:var(--ok-s);border-color:var(--ok);color:var(--ok);}
+.qp.bad{background:var(--bad-s);border-color:var(--bad);color:var(--bad);}
+.qp.flg{box-shadow:inset 0 -3px 0 var(--warn);}
+
+/* Buttons & Badges */
+.btn{
+  min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+}
+.btn-p{background:var(--acc);border-color:var(--acc);color:#fff;}
+.btn-ok{background:var(--ok);border-color:var(--ok);color:#fff;}
+.btn-bad{background:var(--bad-s);border-color:var(--bad);color:var(--bad);}
+.btn-pur{background:var(--pur-s);border-color:var(--pur);color:var(--pur);}
+.btn-sm{min-height:38px;padding:6px 11px;font-size:12.5px;}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;
+  font-size:11px;font-weight:800;background:var(--sub);color:var(--muted);border:1px solid var(--line);
+}
+.b-acc{background:var(--acc-s);color:var(--acc);border-color:transparent;}
+.b-ok{background:var(--ok-s);color:var(--ok);border-color:transparent;}
+.b-bad{background:var(--bad-s);color:var(--bad);border-color:transparent;}
+.b-pur{background:var(--pur-s);color:var(--pur);border-color:transparent;}
+.b-warn{background:var(--warn-s);color:var(--warn);border-color:transparent;}
+
+/* Question Card & Options */
+.q-stem{font-size:16px;font-weight:600;line-height:1.55;margin:10px 0 12px;}
+.opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+.opt{
+  width:100%;min-height:48px;text-align:left;padding:10px 13px;border-radius:11px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:10px;
+}
+.opt-k{
+  width:28px;height:28px;border-radius:7px;background:var(--sub);color:var(--muted);
+  display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0;
+}
+.opt.sel{border-color:var(--acc);background:var(--acc-s);}
+.opt.sel .opt-k{background:var(--acc);color:#fff;}
+.opt.ok{border-color:var(--ok);background:var(--ok-s);}
+.opt.ok .opt-k{background:var(--ok);color:#fff;}
+.opt.bad{border-color:var(--bad);background:var(--bad-s);}
+.opt.bad .opt-k{background:var(--bad);color:#fff;}
+
+/* Solution Panel */
+.sol{
+  margin-top:14px;border:1.5px solid var(--acc);border-radius:12px;
+  background:var(--bg);padding:14px;
+}
+.sol-sec{margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--line);}
+.sol-sec:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0;}
+.sol-h{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px;}
+.clue{
+  display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700;
+  background:var(--warn-s);color:var(--warn);margin:2px 3px 2px 0;
+}
+.var-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;
+  border:1.5px solid var(--line);background:var(--card);font-size:12.5px;font-weight:600;
+  cursor:pointer;margin:2px 4px 2px 0;min-height:36px;
+}
+.var-chip.on{border-color:var(--acc);background:var(--acc-s);color:var(--acc);}
+.var-sym{
+  display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 4px;
+  border-radius:5px;font-family:ui-monospace,monospace;font-weight:800;font-size:12px;color:#fff;
+}
+.c0{background:#4f46e5}.c1{background:#0d9488}.c2{background:#d97706}.c3{background:#7c3aed}
+.fbox{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);
+  border-radius:8px;padding:9px 12px;font-family:ui-monospace,monospace;font-size:13px;overflow-x:auto;
+}
+.hl-sym{background:var(--acc-s);color:var(--acc);padding:1px 4px;border-radius:4px;font-weight:800;}
+.step{display:flex;gap:8px;margin-bottom:7px;font-size:14px;align-items:flex-start;}
+.step-n{
+  width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;
+  font-size:11px;font-weight:800;display:grid;place-items:center;flex-shrink:0;margin-top:2px;
+}
+.why-btn{
+  display:inline-flex;align-items:center;border:1px solid var(--pur);background:var(--pur-s);
+  color:var(--pur);font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;
+  cursor:pointer;margin:2px 4px 2px 0;min-height:30px;
+}
+.why-box{
+  margin-top:6px;background:var(--card);border:1.5px solid var(--pur);border-radius:9px;
+  padding:10px 12px;font-size:13px;
+}
+.call{border-radius:9px;padding:9px 11px;font-size:13px;}
+.call-s{background:var(--teal-s);color:var(--ink);border-left:3px solid var(--teal);}
+.call-ok{background:var(--ok-s);color:var(--ink);border-left:3px solid var(--ok);}
+.call-w{background:var(--warn-s);color:var(--ink);border-left:3px solid var(--warn);}
+.mtab-bar{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+.mtab{
+  min-height:38px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;
+}
+.mtab.active{background:var(--acc);color:#fff;border-color:var(--acc);}
+
+/* Tables & SVG Charts */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:8px 0;border:1px solid var(--line);border-radius:10px;}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:340px;}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;}
+th{background:var(--sub);font-weight:800;color:var(--muted);font-size:11.5px;text-transform:uppercase;}
+.chart-wrap{background:var(--sub);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;}
+.chart-wrap svg{width:100%;height:auto;display:block;}
+.chart-tip{
+  margin-top:6px;font-size:12.5px;font-weight:700;color:var(--acc);
+  background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 10px;min-height:32px;
+}
+
+/* KPI & Bars */
+.kpi{background:var(--sub);border:1px solid var(--line);border-radius:11px;padding:12px;}
+.kpi-v{font-size:22px;font-weight:800;letter-spacing:-.02em;}
+.kpi-l{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;}
+.bar-bg{height:10px;border-radius:999px;background:var(--sub);overflow:hidden;border:1px solid var(--line);}
+.bar-fg{height:100%;background:var(--acc);border-radius:999px;}
+
+/* Calculator (Desktop Floating / Mobile Bottom Sheet) */
+.calc-backdrop{
+  display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:80;
+}
+.calc-backdrop.open{display:block;}
+.calc{
+  display:none;position:fixed;right:20px;bottom:20px;width:292px;z-index:90;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 18px 44px rgba(0,0,0,.28);overflow:hidden;
+}
+.calc.open{display:block;}
+.calc-hdr{
+  display:flex;align-items:center;justify-content:space-between;padding:10px 12px;
+  background:var(--sub);border-bottom:1px solid var(--line);font-weight:800;font-size:13px;
+  cursor:grab;touch-action:none;user-select:none;
+}
+.calc-disp{
+  padding:10px 14px;text-align:right;font-family:ui-monospace,monospace;
+  font-size:26px;font-weight:800;overflow-x:auto;background:var(--card);min-height:52px;
+}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;background:var(--bg);}
+.calc-k{
+  min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);font-size:17px;font-weight:700;cursor:pointer;
+}
+.calc-k.op{background:var(--acc-s);color:var(--acc);border-color:transparent;}
+.calc-k.eq{background:var(--acc);color:#fff;border-color:var(--acc);}
+.calc-k.fn{background:var(--sub);font-size:13px;color:var(--muted);}
+@media (max-width:768px){
+  .calc{
+    left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;
+    border-radius:20px 20px 0 0;border-bottom:0;
+    padding-bottom:calc(var(--sab) + 6px);overscroll-behavior:contain;
+  }
+  .calc-hdr{cursor:default;}
+  .calc-k{min-height:48px;}
+}
+
+/* Modal */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.55);
+  align-items:center;justify-content:center;
+  padding:calc(var(--sat) + 16px) calc(var(--sar) + 14px) calc(var(--sab) + 16px) calc(var(--sal) + 14px);
+}
+.modal-bg.open{display:flex;}
+.modal{
+  width:100%;max-width:480px;max-height:85dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--card);border-radius:16px;border:1px solid var(--line);padding:16px;
+}
+.hide{display:none!important;}
+.muted{color:var(--muted);font-size:13px;}
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--sab) + 78px);transform:translateX(-50%);
+  background:#0f172a;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;
+  font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.toast.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><div class="logo">FP</div><span>FinPrep</span></div>
+    <nav class="desk-nav" aria-label="Primary">
+      <button class="tab-btn active" data-tab="practice" onclick="app.tab('practice')">Practice</button>
+      <button class="tab-btn" data-tab="mock" onclick="app.tab('mock')">Mock Exam</button>
+      <button class="tab-btn" data-tab="guide" onclick="app.tab('guide')">First-Step Guide</button>
+      <button class="tab-btn" data-tab="shortcuts" onclick="app.tab('shortcuts')">Shortcuts</button>
+      <button class="tab-btn" data-tab="progress" onclick="app.tab('progress')">Progress</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-calc" onclick="calc.toggle()" aria-label="Calculator">Calc<span class="kbd">C</span></button>
+      <button class="icon-btn desk-only" onclick="app.openModal('m-kbd')" aria-label="Keyboard Shortcuts">?<span class="kbd">?</span></button>
+      <button class="icon-btn" id="btn-theme" onclick="app.toggleTheme()" aria-label="Toggle Dark Mode">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- TAB 1: PRACTICE -->
+  <section id="v-practice">
+    <div class="card">
+      <div class="scroll-strip" id="cat-strip"></div>
+      <div class="between" style="margin-top:8px;">
+        <div class="row">
+          <button class="btn btn-sm" id="v-all" onclick="app.setVar('all')">All</button>
+          <button class="btn btn-sm" id="v-A" onclick="app.setVar('A')">Part A</button>
+          <button class="btn btn-sm" id="v-B" onclick="app.setVar('B')">Part B</button>
+          <select id="sel-concept" onchange="app.setConcept(this.value)" aria-label="Filter by concept" style="min-height:38px;"></select>
+        </div>
+        <div class="row">
+          <button class="btn btn-pur btn-sm" onclick="app.bsMode()">BS Task #1</button>
+          <button class="btn btn-p btn-sm" onclick="app.genRandom()">+ Random<span class="kbd">R</span></button>
+        </div>
+      </div>
+      <div class="q-strip" id="q-strip"></div>
+    </div>
+    <div id="p-card"></div>
+  </section>
+
+  <!-- TAB 2: MOCK EXAM -->
+  <section id="v-mock" class="hide"></section>
+
+  <!-- TAB 3: FIRST-STEP GUIDE -->
+  <section id="v-guide" class="hide">
+    <div class="card">
+      <h2 style="margin:0 0 6px;font-size:18px;">First-Step Guide (24 Concepts)</h2>
+      <p class="muted" style="margin:0 0 10px;">Search trigger words (e.g. <em>together, km/h, discount, at least, drain</em>) to know Step 1 instantly.</p>
+      <input type="search" id="guide-q" placeholder="Search trigger words or concepts..." oninput="app.renderGuide()" style="width:100%;">
+    </div>
+    <div id="guide-list" class="grid2"></div>
+  </section>
+
+  <!-- TAB 4: SHORTCUTS & FORMULAS -->
+  <section id="v-shortcuts" class="hide"></section>
+
+  <!-- TAB 5: PROGRESS -->
+  <section id="v-progress" class="hide"></section>
+</main>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bot-nav" aria-label="Mobile navigation">
+  <button class="bot-btn active" data-tab="practice" onclick="app.tab('practice')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Practice
+  </button>
+  <button class="bot-btn" data-tab="mock" onclick="app.tab('mock')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Exam
+  </button>
+  <button class="bot-btn" data-tab="guide" onclick="app.tab('guide')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 4 12.7V17H8v-2.3A7 7 0 0 1 12 2zM9 21h6"/></svg>Guide
+  </button>
+  <button class="bot-btn" data-tab="shortcuts" onclick="app.tab('shortcuts')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>Shortcuts
+  </button>
+  <button class="bot-btn" data-tab="progress" onclick="app.tab('progress')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 16V9M12 16V5M18 16v-4"/></svg>Progress
+  </button>
+</nav>
+
+<!-- CALCULATOR -->
+<div class="calc-backdrop" id="calc-bd" onclick="calc.toggle(false)"></div>
+<div class="calc" id="calc-el" role="dialog" aria-label="Calculator">
+  <div class="calc-hdr" id="calc-hdr">
+    <span>Calculator <span id="calc-mem" class="badge b-pur hide">M</span></span>
+    <button class="btn btn-sm" style="min-height:34px;padding:2px 10px;" onclick="calc.toggle(false)">Done</button>
+  </div>
+  <div class="calc-disp" id="calc-d">0</div>
+  <div class="calc-grid">
+    <button class="calc-k fn" onclick="calc.m('mc')">MC</button>
+    <button class="calc-k fn" onclick="calc.m('mr')">MR</button>
+    <button class="calc-k fn" onclick="calc.m('m+')">M+</button>
+    <button class="calc-k fn" onclick="calc.op('/')">÷</button>
+    <button class="calc-k" onclick="calc.num('7')">7</button>
+    <button class="calc-k" onclick="calc.num('8')">8</button>
+    <button class="calc-k" onclick="calc.num('9')">9</button>
+    <button class="calc-k op" onclick="calc.op('*')">×</button>
+    <button class="calc-k" onclick="calc.num('4')">4</button>
+    <button class="calc-k" onclick="calc.num('5')">5</button>
+    <button class="calc-k" onclick="calc.num('6')">6</button>
+    <button class="calc-k op" onclick="calc.op('-')">−</button>
+    <button class="calc-k" onclick="calc.num('1')">1</button>
+    <button class="calc-k" onclick="calc.num('2')">2</button>
+    <button class="calc-k" onclick="calc.num('3')">3</button>
+    <button class="calc-k op" onclick="calc.op('+')">+</button>
+    <button class="calc-k fn" onclick="calc.clr()">AC</button>
+    <button class="calc-k" onclick="calc.num('0')">0</button>
+    <button class="calc-k" onclick="calc.dot()">.</button>
+    <button class="calc-k eq" onclick="calc.eq()">=</button>
+    <button class="calc-k fn" onclick="calc.fn('neg')">±</button>
+    <button class="calc-k fn" onclick="calc.fn('pct')">%</button>
+    <button class="calc-k fn" onclick="calc.fn('sq')">√</button>
+    <button class="calc-k fn" onclick="calc.bs()">⌫</button>
+  </div>
+</div>
+
+<!-- KEYBOARD MODAL -->
+<div class="modal-bg" id="m-kbd" onclick="if(event.target===this)app.closeModal('m-kbd')">
+  <div class="modal">
+    <div class="between" style="margin-bottom:10px;"><h3 style="margin:0;">Keyboard Shortcuts</h3><button class="btn btn-sm" onclick="app.closeModal('m-kbd')">Close</button></div>
+    <div class="muted" style="line-height:2;">
+      <div><strong>A–D / 1–4</strong> — Select answer</div>
+      <div><strong>S</strong> — Show / Hide Solution</div>
+      <div><strong>T</strong> — Jump to Twin Question</div>
+      <div><strong>N / →</strong> &amp; <strong>P / ←</strong> — Next / Previous</div>
+      <div><strong>R</strong> — Generate Random Question</div>
+      <div><strong>X</strong> — Clear / Leave Blank</div>
+      <div><strong>F</strong> — Flag (Mock Exam)</div>
+      <div><strong>C</strong> — Toggle Calculator</div>
+      <div><strong>? / Esc</strong> — Help / Close overlays</div>
+    </div>
+  </div>
+</div>
+
+<!-- PASTE JSON MODAL -->
+<div class="modal-bg" id="m-json" onclick="if(event.target===this)app.closeModal('m-json')">
+  <div class="modal">
+    <div class="between" style="margin-bottom:8px;"><h3 style="margin:0;">Backup / Import Progress JSON</h3><button class="btn btn-sm" onclick="app.closeModal('m-json')">Close</button></div>
+    <p class="muted" style="margin:0 0 8px;">Copy this JSON to back up your scores, or paste a saved JSON here and tap Import.</p>
+    <textarea id="json-ta" rows="7" style="width:100%;font-family:ui-monospace,monospace;font-size:13px;"></textarea>
+    <div class="row" style="margin-top:10px;">
+      <button class="btn btn-p" onclick="app.copyJSON()">Copy JSON</button>
+      <button class="btn btn-ok" onclick="app.pasteImport()">Import Pasted JSON</button>
+      <button class="btn" onclick="app.downloadJSON()">Download .json</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const store=(()=>{let mem={};return{
+  get(k){try{const v=localStorage.getItem(k);return v!==null?v:(mem[k]||null);}catch(e){return mem[k]||null;}},
+  set(k,v){mem[k]=v;try{localStorage.setItem(k,v);}catch(e){}},
+  del(k){delete mem[k];try{localStorage.removeItem(k);}catch(e){}}
+};})();
+
+const MAGIC={
+  "3.6":{t:"3.6 & 5/18 (km/h ↔ m/s)",d:"1 km = 1,000 m and 1 hour = 3,600 s. So 1 km/h = 1,000 ÷ 3,600 m/s = 5/18 m/s = 1 ÷ 3.6 m/s. Divide km/h by 3.6 to get m/s; multiply m/s by 3.6 to get km/h.",x:"Multiples of 18: 18→5, 36→10, 54→15, 72→20, 90→25, 108→30 m/s."},
+  "ab":{t:"(a × b) ÷ (a + b)",d:"Adding two hourly rates gives 1/a + 1/b = (b + a) ÷ (a × b) jobs/hr. Flipping back to hours per 1 job gives (a × b) ÷ (a + b).",x:"Fast check: result must always be less than the faster solo time."},
+  "2":{t:"2 in 2ab ÷ (a + b)",d:"For an equal-distance round trip of length d each way, total distance is 2d and total time is d/a + d/b. The d cancels, leaving 2ab ÷ (a + b).",x:"Always strictly lower than the simple average (a + b) ÷ 2."},
+  "100":{t:"100 (% ↔ decimal)",d:"Per-cent literally means 'per 100'. Divide a percentage by 100 before multiplying in formulas; multiply a decimal by 100 to display as %.",x:"Example: 15% = 0.15; 0.08 = 8%."},
+  "rev":{t:"d ÷ (1 − d) (Reverse %)",d:"A drop of fraction d leaves (1 − d) of the original. To recover the lost amount d relative to the smaller remaining base, divide d by (1 − d).",x:"−20% needs 0.20 ÷ 0.80 = +25% to break even."},
+  "suc":{t:"a + b + (a×b)/100",d:"Expanding (1 + a/100)(1 + b/100) gives 1 + a/100 + b/100 + ab/10,000. Converting back to % gives a + b + (a × b) ÷ 100.",x:"+10% then −10% = 10 − 10 − 1 = −1%."},
+  "72":{t:"72 (Rule of 72)",d:"Solving (1 + r)^t = 2 gives t = ln(2) ÷ ln(1 + r) ≈ 0.693 ÷ r. Adjusting for typical 6%–10% compounding rates lands cleanly on 72, which has many divisors.",x:"At 9% growth, money doubles in ≈ 72 ÷ 9 = 8 years."},
+  "bps":{t:"10,000 (Basis Points)",d:"1 basis point (bp) = 0.01% = 1/100 of 1% = 1/10,000 as a decimal. So 100 bps = 1%.",x:"75 bps on £2M = £2M × 75 ÷ 10,000 = £15,000."},
+  "comp":{t:"1 − P(none) (At Least 1)",d:"All outcomes sum to 1 (100%). The only outcome that is NOT 'at least 1' is 'zero successes'. Subtracting that single path avoids listing every winning combination.",x:"3 tries at 20%: 1 − 0.8³ = 1 − 0.512 = 48.8%."},
+  "n-1":{t:"n − 1 (Intervals / CAGR)",d:"Compounding happens in the gaps between years, not on the count of data points. 2022, 2023, 2024, 2025 is 4 readings but only 3 annual intervals (2025 − 2022).",x:"Always compute End Year − Start Year."},
+  "+1":{t:"+1 (Inclusive / Pigeonhole)",d:"When counting both endpoints (fenceposts), add 1 to the gap count. In pigeonhole puzzles, worst-case distinct items + 1 forces a duplicate match.",x:"Integers 17 to 45 inclusive = 45 − 17 + 1 = 29."},
+  "div2":{t:"÷ 2 (Unique Pairs)",d:"n × (n − 1) counts (A, B) and (B, A) separately. Dividing by 2 removes duplicate reverse orderings.",x:"6 people shaking hands once = 6 × 5 ÷ 2 = 15."},
+  "be":{t:"p ÷ (1 + p) (Break-Even Guess)",d:"If correct = +1 and wrong = −p, expected value is EV = w(1) + (1 − w)(−p). Setting EV = 0 gives w(1 + p) = p → w = p ÷ (1 + p).",x:"At p = 0.33, break-even accuracy is 24.8%."}
+};
+
+const CATS=[
+  {id:"all",n:"All (48)"},{id:"pct",n:"Percentages & FX"},{id:"work",n:"Work / Rate"},
+  {id:"speed",n:"Speed / Time"},{id:"chart",n:"Graphs & Charts"},
+  {id:"prob",n:"Probability"},{id:"logic",n:"BS Task #1 Logic"}
+];
+
+const CONCEPTS={
+  p1:{cat:"pct",n:"Successive % Change",cl:["then increased","then decreased","two consecutive"],w:"Each % change acts on the NEW value, not the original starting 100.",f:"Net % = a + b + (a × b) ÷ 100",vs:[["a","1st % change"],["b","2nd % change"]],m:["suc","100"],s:"Multiply decimals: (1 + a/100) × (1 + b/100).",tr:"Never just add +20% and −20% to get 0%."},
+  p2:{cat:"pct",n:"Reverse %",cl:["original price","before discount","prior year","recover"],w:"You are given the AFTER value, so divide by the multiplier instead of multiplying.",f:"Original = Final ÷ (1 ± r)",vs:[["F","Final value"],["r","Rate as decimal"]],m:["rev","100"],s:"For −20%, divide by 0.80 (same as ×1.25).",tr:"Adding 20% to a discounted price uses the wrong base."},
+  p3:{cat:"pct",n:"Margin vs Markup",cl:["gross margin","markup","cost price","selling price"],w:"Margin divides profit by SELLING price; markup divides profit by COST.",f:"Margin = (P − C) ÷ P | Markup = (P − C) ÷ C",vs:[["P","Selling price"],["C","Cost price"]],m:["100"],s:"25% markup = 20% margin (1/4 cost = 1/5 price).",tr:"Read carefully whether the denominator is cost or revenue."},
+  p4:{cat:"pct",n:"FX & Basis Points",cl:["bps","basis points","exchange rate","USD/EUR"],w:"100 bps = 1% = 0.01 (÷10,000). For FX, cancel units cleanly.",f:"Interest = Principal × (bps ÷ 10,000)",vs:[["P","Principal / Amt"],["b","Basis points"]],m:["bps"],s:"1% of Principal ÷ 100 = 1 bp.",tr:"Don't confuse 75 bps (0.75%) with 7.5% or 0.075%."},
+  w1:{cat:"work",n:"Combined Two-Person Work",cl:["working together","solo","at the same time"],w:"You cannot add finish times. Flip each solo time into a 1-hour rate (1 ÷ time) so both share an addable unit.",f:"Combined Time = (a × b) ÷ (a + b)",vs:[["a","Worker A solo hrs"],["b","Worker B solo hrs"]],m:["ab"],s:"Pick LCM of a and b as fake total units to avoid fractions.",tr:"Never average the two times ((6 + 12) ÷ 2 = 9 hrs)."},
+  w2:{cat:"work",n:"Three-Entity / Drain Pipe",cl:["empties","leak","drain","three pipes"],w:"Add filling rates, subtract draining rates. Flip final net rate back to time.",f:"Net Rate = 1/a + 1/b − 1/d",vs:[["a","Pipe A fill"],["b","Pipe B fill"],["d","Drain time"]],m:["ab"],s:"Use LCM total units: fill (+), drain (−).",tr:"Never add a drain rate — leaks slow filling down."},
+  w3:{cat:"work",n:"Staggered Start / Leave Early",cl:["alone for","then leaves","joins after"],w:"Subtract the fraction completed during Phase 1 FIRST, then solve remaining work ÷ Phase 2 rate.",f:"Remaining Time = (1 − done) ÷ rate₂",vs:[["done","Work in Phase 1"],["r₂","Phase 2 rate"]],m:["ab"],s:"Check whether question asks 'additional' or 'total' time.",tr:"Forgetting to add Phase 1 hours when asked for TOTAL time."},
+  w4:{cat:"work",n:"Productivity Scaling",cl:["workers","days","same project","additional"],w:"Total effort (worker-days) is constant. Multiply initial crew × time, then divide by new crew.",f:"W₁ × T₁ = W₂ × T₂",vs:[["W","Workers"],["T","Time/days"]],m:["+1"],s:"More workers = proportionally less time (inverse).",tr:"Watch 'how many MORE workers' vs 'total workers'."},
+  s1:{cat:"speed",n:"km/h ↔ m/s Conversion",cl:["km/h","metres","seconds","m/s"],w:"You cannot mix km/h with seconds. Step 1 is ALWAYS converting km/h to m/s by dividing by 3.6.",f:"m/s = km/h ÷ 3.6 (= km/h × 5/18)",vs:[["v","Speed (km/h)"],["t","Time (s)"]],m:["3.6"],s:"Memorize multiples of 18: 36→10, 54→15, 72→20, 108→30.",tr:"Dividing metres directly by km/h."},
+  s2:{cat:"speed",n:"Average Speed Round-Trip",cl:["round trip","same distance","there and back"],w:"Equal distance means MORE time at the slower speed, so average speed is pulled below the midpoint.",f:"Avg = (2 × a × b) ÷ (a + b)",vs:[["a","Speed leg 1"],["b","Speed leg 2"]],m:["2"],s:"Pick a clean leg distance (LCM of a & b) and do Total D ÷ Total T.",tr:"Taking the simple average (a + b) ÷ 2."},
+  s3:{cat:"speed",n:"Meeting / Closing Distance",cl:["toward each other","catch up","head start"],w:"Opposite directions ADD speeds (gap closes faster); same direction SUBTRACTS speeds.",f:"t = Gap ÷ (v₁ ± v₂)",vs:[["G","Initial gap"],["v₁","Speed 1"],["v₂","Speed 2"]],m:["3.6"],s:"For head starts, compute the gap before the 2nd starts.",tr:"Subtracting speeds when moving toward each other."},
+  s4:{cat:"speed",n:"Train / Tunnel Crossing",cl:["train of length","crosses a bridge","tunnel"],w:"Rear exits only after traveling Train Length + Bridge/Tunnel Length.",f:"t = (L_train + L_bridge) ÷ (v ÷ 3.6)",vs:[["L₁","Train (m)"],["L₂","Bridge (m)"],["v","Speed (km/h)"]],m:["3.6"],s:"Add both lengths first, then divide by speed in m/s.",tr:"Forgetting to add the train's own length."},
+  c1:{cat:"chart",n:"YoY Growth & Indexing",cl:["index","YoY","from 202","baseline"],w:"An index sets the base year = 100. Percentage change always divides by the STARTING value.",f:"% Change = (New − Old) ÷ Old × 100",vs:[["New","Ending value"],["Old","Starting value"]],m:["100","n-1"],s:"Index 100 → 125 is +25%; 125 → 100 is −20%.",tr:"Dividing by the ending value instead of the baseline."},
+  c2:{cat:"chart",n:"Weighted Average / Mix Shift",cl:["combined","overall margin","weighted","segments"],w:"Never average two percentages when segment sizes differ. Use Total Profit ÷ Total Revenue.",f:"Weighted % = Σ(Part) ÷ Σ(Total)",vs:[["P","Segment profit"],["R","Segment revenue"]],m:["100"],s:"Result must lean closer to the bigger segment.",tr:"Simple-averaging two segment rates equally."},
+  c3:{cat:"chart",n:"Revenue Share & CAGR",cl:["share","CAGR","annualized","2022 to 2025"],w:"Count compounding GAPS (End Year − Start Year), not total years shown.",f:"CAGR = (End ÷ Start)^(1/n) − 1",vs:[["n","Year gaps"],["End","Final rev"],["Start","Base rev"]],m:["n-1","72"],s:"Rule of 72 checks doubling speed quickly.",tr:"Using n = 4 instead of n = 3 for 2022–2025."},
+  c4:{cat:"chart",n:"Table Margin Comparison",cl:["operating profit","highest margin","table","compare"],w:"Compare Profit ÷ Revenue for each row — biggest £ profit is not always highest % margin.",f:"Margin % = Operating Profit ÷ Revenue × 100",vs:[["OP","Op. Profit"],["Rev","Revenue"]],m:["100"],s:"Estimate fast using 10% and 5% of Revenue.",tr:"Picking the biggest raw profit instead of highest % margin."},
+  r1:{cat:"prob",n:"At Least 1 (Complement)",cl:["at least one","independent","tries"],w:"Flip the problem: find P(0 successes) first, then subtract from 1.",f:"P(≥1) = 1 − (1 − p)ⁿ",vs:[["p","Single success"],["n","Trials"]],m:["comp","100"],s:"Multiply fail chances together, then 1 − result.",tr:"Adding probabilities (20% + 20% + 20% = 60%)."},
+  r2:{cat:"prob",n:"Conditional / Bayes Table",cl:["given that","among those","table"],w:"'Given that' shrinks your denominator to ONLY that condition's row/column total.",f:"P(A|B) = P(A and B) ÷ P(B)",vs:[["AB","Overlap"],["B","Condition total"]],m:["100"],s:"Circle the conditioned subgroup first, ignore the rest.",tr:"Dividing by the grand total (1.00) instead of P(B)."},
+  r3:{cat:"prob",n:"Independent Combined Events",cl:["both","without replacement","two draws"],w:"For independent events multiply directly. Without replacement shrinks numerator AND denominator by 1.",f:"P(A and B) = P(A) × P(B|A)",vs:[["k","Target items"],["N","Total pool"]],m:["100"],s:"Check if 'replaced' or 'without replacement'.",tr:"Forgetting to decrement denominator on the 2nd draw."},
+  r4:{cat:"prob",n:"Expected Value & Risk",cl:["expected","payoff","upfront cost","net"],w:"Multiply each outcome by its probability, sum them, then subtract any upfront cost.",f:"EV = Σ(pᵢ × xᵢ) − Cost",vs:[["p","Probability"],["x","Outcome payoff"]],m:["100","be"],s:"Losses must carry a minus sign.",tr:"Ignoring negative outcomes or forgetting upfront cost."},
+  l1:{cat:"logic",n:"Custom Ops & Branching",cl:["defined as","a ★ b","else if","first true"],w:"Evaluate inner brackets first. In if/else-if chains, STOP at the very first true condition.",f:"Inner → Outer | First Match Wins",vs:[["a","Left input"],["b","Right input"]],m:[],s:"Cross out remaining lines once a branch triggers.",tr:"Running multiple else-if branches on the same input."},
+  l2:{cat:"logic",n:"Scheduling / Constraints",cl:["before","adjacent","not next to","order"],w:"Anchor the most restricted item first, then place relative pairs into remaining slots.",f:"Draw slots [1][2][3][4][5] and eliminate",vs:[["S","Fixed slot"],["C","Constraint"]],m:[],s:"Test boundary slots first to rule out impossible layouts.",tr:"Holding ordering rules in your head instead of sketching."},
+  l3:{cat:"logic",n:"Truth-Tellers & Knights",cl:["always tells truth","always lies","statements"],w:"Assume one person is a truth-teller and check for contradictions. If it breaks, flip the assumption.",f:"Test H₁ (True) → check consistency",vs:[["T","Truth-teller"],["L","Liar"]],m:[],s:"Self-contradicting pairs tell you one must be lying.",tr:"Mixing up 'not both true' with 'both false'."},
+  l4:{cat:"logic",n:"Fencepost / Mod / Pigeonhole",cl:["both ends","inclusive","guarantee","handshakes","day of week"],w:"Add +1 for inclusive/both-ends counts or pigeonhole guarantees. Use mod 7 for days. Pairs = n(n−1)÷2.",f:"End−Start+1 | k+1 | n(n−1)÷2",vs:[["k","Distinct types"],["n","Total items"]],m:["+1","n-1","div2"],s:"Worst case first, then +1 to guarantee the match.",tr:"Off-by-one errors forgetting the +1."}
+};
+
+const mkChart=(id,title,svg,def)=>`<div class="chart-wrap"><div style="font-size:12px;font-weight:800;margin-bottom:4px;">${title}</div>${svg}<div class="chart-tip" id="tip-${id}">${def}</div></div>`;
+const EX={
+  c1:mkChart("c1","Indexed Revenue (2022 = 100) — Tap a bar",
+    `<svg viewBox="0 0 360 130"><line x1="32" y1="104" x2="342" y2="104" stroke="var(--line)" stroke-width="1.5"/>`+
+    [[55,100,"2022","#64748b"],[130,120,"2023","#4f46e5"],[205,108,"2024","#0d9488"],[280,135,"2025","#7c3aed"]].map(([x,v,y,c])=>{
+      const h=v*0.62,top=104-h;
+      return `<g style="cursor:pointer" onclick="app.tip('c1','${y}: Index ${v}')"><rect x="${x}" y="${top}" width="44" height="${h}" rx="5" fill="${c}"/><text x="${x+22}" y="${top-5}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">${v}</text><text x="${x+22}" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">${y}</text></g>`;
+    }).join("")+`</svg>`,"Tap any bar to inspect its index value."),
+  c2:`<div class="table-scroll"><table><thead><tr><th>Segment</th><th>Revenue (£M)</th><th>Gross Profit (£M)</th></tr></thead><tbody><tr><td>Enterprise</td><td>300</td><td>150</td></tr><tr><td>SMB</td><td>100</td><td>20</td></tr><tr><td><strong>Total</strong></td><td><strong>400</strong></td><td><strong>170</strong></td></tr></tbody></table></div>`,
+  c3:mkChart("c3","Annual Revenue (£M) — Tap a point",
+    `<svg viewBox="0 0 360 130"><line x1="34" y1="104" x2="340" y2="104" stroke="var(--line)" stroke-width="1.5"/>`+
+    `<polyline fill="none" stroke="#4f46e5" stroke-width="3" points="62,74 146,62 230,50 314,34"/>`+
+    [[62,74,"2022","£100M"],[146,62,"2023","£110M"],[230,50,"2024","£121M"],[314,34,"2025","£133.1M"]].map(([x,y,yr,lb])=>
+      `<g style="cursor:pointer" onclick="app.tip('c3','${yr}: Revenue ${lb}')"><circle cx="${x}" cy="${y}" r="8" fill="#4f46e5"/><text x="${x}" y="${y-13}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--ink)">${lb}</text><text x="${x}" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="var(--muted)">${yr}</text></g>`
+    ).join("")+`</svg>`,"Tap any point to inspect exact revenue."),
+  c4:`<div class="table-scroll"><table><thead><tr><th>Division</th><th>Revenue (£M)</th><th>Op. Profit (£M)</th></tr></thead><tbody><tr><td>Alpha</td><td>200</td><td>40</td></tr><tr><td>Beta</td><td>80</td><td>24</td></tr><tr><td>Gamma</td><td>150</td><td>27</td></tr></tbody></table></div>`
+};
+
+const mkWVis=(a,b)=>{
+  const t=(a*b)/(a+b),tot=Math.max(1,Math.ceil(t)),rows=Math.min(tot,6);
+  let bars="";
+  for(let i=1;i<=rows;i++){
+    const dt=i<t?1:t-(i-1),pA=Math.min(100,((i-1)/a+(dt/a))*100),pB=Math.min(100,((i-1)/b+(dt/b))*100);
+    const done=Math.min(100,pA+pB);
+    bars+=`<text x="6" y="${i*22-3}" font-size="10" font-weight="700" fill="var(--muted)">Hr ${i}</text>`+
+      `<rect x="44" y="${i*22-14}" width="260" height="14" rx="4" fill="var(--sub)"/>`+
+      `<rect x="44" y="${i*22-14}" width="${(pA*2.6).toFixed(1)}" height="14" rx="3" fill="#4f46e5"/>`+
+      `<rect x="${(44+pA*2.6).toFixed(1)}" y="${i*22-14}" width="${Math.max(0,(Math.min(100-pA,pB))*2.6).toFixed(1)}" height="14" rx="3" fill="#0d9488"/>`+
+      `<text x="312" y="${i*22-3}" font-size="10" font-weight="700" fill="var(--ink)">${Math.round(done)}%</text>`;
+  }
+  return `<div class="chart-wrap"><div style="font-size:11.5px;font-weight:800;margin-bottom:4px;">Hour-by-Hour Progress (Blue = A, Teal = B)</div><svg viewBox="0 0 355 ${rows*22+6}">${bars}</svg></div>`;
+};
+
+/* 48 VERIFIED PAIRED QUESTIONS (24 concepts x 2 twins) */
+const QS=[
+  // Percentages & FX (Q1-Q8)
+  {id:"Q1",cid:"p1",v:"A",q:"A share rises 20% in Month 1 and falls 20% in Month 2. What is the net % change?",o:["−4%","0%","+4%","−2%"],a:0,fp:"20 + (−20) + (20 × −20) ÷ 100 = −4%",st:["Start at 100.","After +20%: 100 × 1.20 = 120.","After −20%: 120 × 0.80 = 96 → net −4%."],san:"Equal +x% and −x% always loses (x²/100)%."},
+  {id:"Q2",cid:"p1",v:"B",q:"ARR grows 25% in H1 and drops 10% in H2. What is the net % change for the year?",o:["+12.5%","+15.0%","+10.0%","+13.5%"],a:0,fp:"25 + (−10) + (25 × −10) ÷ 100 = +12.5%",st:["Start at 100.","After +25%: 125.","After −10%: 125 × 0.90 = 112.5 → +12.5%."],san:"Slightly below naive sum 15%."},
+  {id:"Q3",cid:"p2",v:"A",q:"After a 20% discount, a software license costs £240. What was the original price?",o:["£288","£300","£320","£260"],a:1,fp:"240 ÷ (1 − 0.20) = 240 ÷ 0.80 = £300",st:["£240 is 80% of the original price.","Divide by 0.80: 240 ÷ 0.80 = £300."],san:"Check forward: £300 × 0.80 = £240."},
+  {id:"Q4",cid:"p2",v:"B",q:"After a 15% price increase, a subscription costs £230. What was the prior price?",o:["£195.50","£200.00","£215.00","£205.00"],a:1,fp:"230 ÷ (1 + 0.15) = 230 ÷ 1.15 = £200",st:["£230 represents 115% of the prior price.","Divide by 1.15: 230 ÷ 1.15 = £200."],san:"Check forward: £200 × 1.15 = £230."},
+  {id:"Q5",cid:"p3",v:"A",q:"An item costs £80 and sells for £100. What is its gross margin %?",o:["20%","25%","18%","80%"],a:0,fp:"(100 − 80) ÷ 100 × 100 = 20%",st:["Gross profit = £100 − £80 = £20.","Gross margin = £20 ÷ £100 = 20%."],san:"25% is markup (£20 ÷ £80), not margin."},
+  {id:"Q6",cid:"p3",v:"B",q:"A firm wants a 25% gross margin on a product costing £60. What must the selling price be?",o:["£75","£80","£72","£90"],a:1,fp:"Cost = (1 − 0.25) × Price → 60 ÷ 0.75 = £80",st:["A 25% margin means cost is 75% of price.","Price = £60 ÷ 0.75 = £80."],san:"Check: (£80 − £60) ÷ £80 = 25%."},
+  {id:"Q7",cid:"p4",v:"A",q:"Interest rates rise 75 bps on a £2,000,000 loan. What is the extra annual interest?",o:["£1,500","£15,000","£75,000","£150,000"],a:1,fp:"£2,000,000 × (75 ÷ 10,000) = £15,000",st:["75 bps = 0.75% = 0.0075.","2,000,000 × 0.0075 = £15,000."],san:"1% is £20,000; 0.75% is 3/4 of £20,000."},
+  {id:"Q8",cid:"p4",v:"B",q:"At 1 GBP = 1.25 USD, how many GBP do you receive for $5,000 (no fee)?",o:["£6,250","£4,000","£3,750","£4,250"],a:1,fp:"5,000 ÷ 1.25 = £4,000",st:["1 GBP buys $1.25, so GBP count is smaller than USD.","5,000 ÷ 1.25 = £4,000."],san:"Check: £4,000 × 1.25 = $5,000."},
+
+  // Work / Rate (Q9-Q16) — Q9 IS DEFAULT LANDING QUESTION
+  {id:"Q9",cid:"w1",v:"A",q:"Analyst A builds a DCF model in 6 hrs; Analyst B in 12 hrs. Working together, how long?",o:["3.0 hrs","4.0 hrs","4.5 hrs","9.0 hrs"],a:1,fp:"(6 × 12) ÷ (6 + 12) = 72 ÷ 18 = 4.0 hrs",st:["A's rate = 1/6 model/hr; B's rate = 1/12 model/hr.","Combined = 2/12 + 1/12 = 3/12 = 1/4 model/hr.","Flip back: 1 ÷ (1/4) = 4.0 hrs."],san:"Must be faster than A alone (6 hrs) and slower than two A's (3 hrs).",
+    mt:[
+      {t:"Reciprocals + Visual",b:`<div class="step"><span class="step-n">1</span><span>A = 1/6 per hr, B = 1/12 per hr.</span></div><div class="step"><span class="step-n">2</span><span>Combined = 2/12 + 1/12 = 3/12 = 1/4 per hr.</span></div><div class="step"><span class="step-n">3</span><span>Time = 1 ÷ (1/4) = <strong>4.0 hrs</strong>.</span></div>${mkWVis(6,12)}`},
+      {t:"Shortcut (a×b)÷(a+b)",b:`<div class="fbox">(6 × 12) ÷ (6 + 12) = 72 ÷ 18 = <strong>4.0 hrs</strong></div><details style="margin-top:8px;font-size:13px;"><summary style="cursor:pointer;font-weight:700;color:var(--acc);">Expand Algebraic Proof</summary><div style="margin-top:6px;">1 ÷ (1/a + 1/b) = 1 ÷ ((b + a) ÷ ab) = <strong>(a × b) ÷ (a + b)</strong>.</div></details>`},
+      {t:"LCM Trick (No Fractions)",b:`<div class="step"><span class="step-n">1</span><span>Pick fake job size = LCM(6, 12) = <strong>12 slides</strong>.</span></div><div class="step"><span class="step-n">2</span><span>A makes 2 slides/hr; B makes 1 slide/hr → 3 slides/hr together.</span></div><div class="step"><span class="step-n">3</span><span>12 ÷ 3 = <strong>4.0 hrs</strong>.</span></div>`}
+    ]},
+  {id:"Q10",cid:"w1",v:"B",q:"Analyst A finishes a deck in 4 hrs; Analyst B in 12 hrs. Working together, how long?",o:["2.0 hrs","3.0 hrs","4.0 hrs","8.0 hrs"],a:1,fp:"(4 × 12) ÷ (4 + 12) = 48 ÷ 16 = 3.0 hrs",st:["A's rate = 1/4 per hr; B's rate = 1/12 per hr.","Combined = 3/12 + 1/12 = 4/12 = 1/3 per hr.","Time = 1 ÷ (1/3) = 3.0 hrs."],san:"Faster than 4 hrs, slower than 2 hrs.",
+    mt:[
+      {t:"Reciprocals + Visual",b:`<div class="step"><span class="step-n">1</span><span>A = 1/4 per hr, B = 1/12 per hr.</span></div><div class="step"><span class="step-n">2</span><span>Combined = 3/12 + 1/12 = 4/12 = 1/3 per hr.</span></div><div class="step"><span class="step-n">3</span><span>Time = 1 ÷ (1/3) = <strong>3.0 hrs</strong>.</span></div>${mkWVis(4,12)}`},
+      {t:"Shortcut (a×b)÷(a+b)",b:`<div class="fbox">(4 × 12) ÷ (4 + 12) = 48 ÷ 16 = <strong>3.0 hrs</strong></div><details style="margin-top:8px;font-size:13px;"><summary style="cursor:pointer;font-weight:700;color:var(--acc);">Expand Algebraic Proof</summary><div style="margin-top:6px;">1 ÷ (1/a + 1/b) = (a × b) ÷ (a + b).</div></details>`},
+      {t:"LCM Trick (No Fractions)",b:`<div class="step"><span class="step-n">1</span><span>LCM(4, 12) = <strong>12 slides</strong>.</span></div><div class="step"><span class="step-n">2</span><span>A = 3/hr, B = 1/hr → 4/hr together.</span></div><div class="step"><span class="step-n">3</span><span>12 ÷ 4 = <strong>3.0 hrs</strong>.</span></div>`}
+    ]},
+  {id:"Q11",cid:"w2",v:"A",q:"Pipe A fills a tank in 6 hrs; a drain empties it in 12 hrs. With both open, how long to fill?",o:["4 hrs","8 hrs","12 hrs","18 hrs"],a:2,fp:"1/6 − 1/12 = 1/12 per hr → 12 hrs",st:["Fill rate = +1/6; drain rate = −1/12.","Net = 2/12 − 1/12 = 1/12 tank/hr.","Time = 1 ÷ (1/12) = 12 hrs."],san:"Slower than 6 hrs because the drain fights Pipe A."},
+  {id:"Q12",cid:"w2",v:"B",q:"Pipes A and B fill in 4 hrs and 6 hrs; a drain empties in 12 hrs. All open: how long?",o:["2 hrs","3 hrs","4 hrs","6 hrs"],a:1,fp:"1/4 + 1/6 − 1/12 = 4/12 = 1/3 → 3 hrs",st:["LCM = 12 units: A=+3/hr, B=+2/hr, Drain=−1/hr.","Net = +4 units/hr.","12 ÷ 4 = 3 hrs."],san:"Check: 3 hrs × 4 units = 12 units."},
+  {id:"Q13",cid:"w3",v:"A",q:"Sam finishes a report in 10 hrs; Jo in 15 hrs. Sam works alone 4 hrs, then Jo joins. Total hrs?",o:["7.0 hrs","7.6 hrs","6.0 hrs","8.5 hrs"],a:1,fp:"4 + (1 − 4/10) ÷ (1/10 + 1/15) = 4 + 3.6 = 7.6 hrs",st:["Phase 1: Sam completes 4/10 = 0.4, leaving 0.6.","Together rate = 1/10 + 1/15 = 1/6 per hr.","Phase 2 = 0.6 ÷ (1/6) = 3.6 hrs. Total = 4 + 3.6 = 7.6 hrs."],san:"Shorter than Sam solo (10 hrs), longer than both together (6 hrs)."},
+  {id:"Q14",cid:"w3",v:"B",q:"Dev A codes a feature in 8 hrs; Dev B in 24 hrs. A works 2 hrs alone, then B joins. Additional hrs?",o:["4.5 hrs","6.5 hrs","5.0 hrs","4.0 hrs"],a:0,fp:"(1 − 2/8) ÷ (1/8 + 1/24) = 0.75 ÷ (1/6) = 4.5 hrs",st:["Phase 1: 2/8 = 0.25 done, 0.75 remaining.","Together rate = 3/24 + 1/24 = 4/24 = 1/6 per hr.","Additional = 0.75 ÷ (1/6) = 4.5 hrs."],san:"Question asks ADDITIONAL hours, not total (6.5)."},
+  {id:"Q15",cid:"w4",v:"A",q:"6 analysts finish a project in 10 days. How many days for 15 analysts at the same rate?",o:["4 days","5 days","6 days","25 days"],a:0,fp:"(6 × 10) ÷ 15 = 4 days",st:["Total effort = 6 × 10 = 60 analyst-days.","60 ÷ 15 analysts = 4 days."],san:"2.5× more analysts → 10 ÷ 2.5 = 4 days."},
+  {id:"Q16",cid:"w4",v:"B",q:"5 servers process a batch in 12 hrs. How many ADDITIONAL servers to finish in 4 hrs?",o:["15","10","8","5"],a:1,fp:"Need (5 × 12) ÷ 4 = 15 → 15 − 5 = 10 more",st:["Total work = 5 × 12 = 60 server-hrs.","Servers needed for 4 hrs = 60 ÷ 4 = 15.","Additional = 15 − 5 existing = 10."],san:"3× faster needs 3× servers (15 total = 10 more)."},
+
+  // Speed / Time (Q17-Q24)
+  {id:"Q17",cid:"s1",v:"A",q:"A train travels at 72 km/h. How many metres does it cover in 15 seconds?",o:["200 m","300 m","480 m","1,080 m"],a:1,fp:"(72 ÷ 3.6) × 15 = 20 × 15 = 300 m",st:["Convert km/h → m/s: 72 ÷ 3.6 = 20 m/s.","Distance = 20 m/s × 15 s = 300 m."],san:"72 = 4 × 18 → 4 × 5 = 20 m/s."},
+  {id:"Q18",cid:"s1",v:"B",q:"A cyclist rides at 10 m/s. What is that speed in km/h?",o:["28 km/h","32 km/h","36 km/h","40 km/h"],a:2,fp:"10 × 3.6 = 36 km/h",st:["Convert m/s → km/h: multiply by 3.6.","10 × 3.6 = 36 km/h."],san:"36 is 2 × 18 → 2 × 5 = 10 m/s."},
+  {id:"Q19",cid:"s2",v:"A",q:"A car goes outbound at 60 km/h and returns the same route at 40 km/h. Round-trip avg speed?",o:["45 km/h","48 km/h","50 km/h","52 km/h"],a:1,fp:"(2 × 60 × 40) ÷ (60 + 40) = 48 km/h",st:["Plug into 2ab ÷ (a + b).","4,800 ÷ 100 = 48 km/h."],san:"Always strictly below midpoint 50 km/h."},
+  {id:"Q20",cid:"s2",v:"B",q:"You drive 120 km out at 60 km/h and 120 km back at 30 km/h. Round-trip avg speed?",o:["40 km/h","45 km/h","42 km/h","36 km/h"],a:0,fp:"240 ÷ (2 + 4) = 40 km/h",st:["Outbound time = 120 ÷ 60 = 2 hrs; Return = 120 ÷ 30 = 4 hrs.","Avg = Total D ÷ Total T = 240 ÷ 6 = 40 km/h."],san:"2×60×30÷90 = 40 km/h."},
+  {id:"Q21",cid:"s3",v:"A",q:"Two trains 300 km apart head toward each other at 70 km/h and 80 km/h. When do they meet?",o:["2.0 hrs","2.5 hrs","3.0 hrs","4.0 hrs"],a:0,fp:"300 ÷ (70 + 80) = 300 ÷ 150 = 2.0 hrs",st:["Opposite directions add speeds: 70 + 80 = 150 km/h.","Time = 300 ÷ 150 = 2.0 hrs."],san:"140 km + 160 km = 300 km."},
+  {id:"Q22",cid:"s3",v:"B",q:"Car A leaves at 60 km/h. One hour later, Car B leaves at 80 km/h. Hrs for B to catch A?",o:["2.0 hrs","3.0 hrs","4.0 hrs","1.5 hrs"],a:1,fp:"Gap 60 ÷ (80 − 60) = 3.0 hrs",st:["Head-start gap = 60 × 1 = 60 km.","Closing speed = 80 − 60 = 20 km/h.","60 ÷ 20 = 3.0 hrs."],san:"At t=3: B=240 km, A=60+180=240 km."},
+  {id:"Q23",cid:"s4",v:"A",q:"A 150 m train at 54 km/h crosses a 300 m bridge. How many seconds to clear completely?",o:["20 s","25 s","30 s","35 s"],a:2,fp:"(150 + 300) ÷ (54 ÷ 3.6) = 450 ÷ 15 = 30 s",st:["Total distance = 150 + 300 = 450 m.","Speed = 54 ÷ 3.6 = 15 m/s.","450 ÷ 15 = 30 s."],san:"15 m/s × 30 s = 450 m."},
+  {id:"Q24",cid:"s4",v:"B",q:"A 200 m train at 72 km/h passes completely through a 400 m tunnel. Seconds taken?",o:["20 s","30 s","25 s","40 s"],a:1,fp:"(200 + 400) ÷ (72 ÷ 3.6) = 600 ÷ 20 = 30 s",st:["Total distance = 200 + 400 = 600 m.","Speed = 72 ÷ 3.6 = 20 m/s.","600 ÷ 20 = 30 s."],san:"20 m/s × 30 s = 600 m."},
+
+  // Graphs & Charts (Q25-Q32)
+  {id:"Q25",cid:"c1",v:"A",ex:"c1",q:"Using the chart, what was the % change in indexed revenue from 2023 to 2024?",o:["−10%","−12%","−9%","+10%"],a:0,fp:"(108 − 120) ÷ 120 × 100 = −10%",st:["2023 = 120; 2024 = 108.","Change = −12 on base 120 → −12 ÷ 120 = −10%."],san:"120 × 0.90 = 108."},
+  {id:"Q26",cid:"c1",v:"B",ex:"c1",q:"What was the % growth from 2024 (108) to 2025 (135)?",o:["+20%","+25%","+27%","+35%"],a:1,fp:"(135 − 108) ÷ 108 × 100 = +25%",st:["Gain = 135 − 108 = 27.","27 ÷ 108 = 0.25 = +25%."],san:"27 × 4 = 108, so exactly +25%."},
+  {id:"Q27",cid:"c2",v:"A",ex:"c2",q:"Using the table, what is the company's combined (weighted) gross margin %?",o:["35.0%","42.5%","38.0%","40.0%"],a:1,fp:"170 ÷ 400 × 100 = 42.5%",st:["Total profit = £170M; Total revenue = £400M.","170 ÷ 400 = 0.425 = 42.5%."],san:"Enterprise (50%) outweighs SMB (20%)."},
+  {id:"Q28",cid:"c2",v:"B",ex:"c2",q:"How many percentage points higher is Enterprise gross margin than SMB gross margin?",o:["20 pp","25 pp","30 pp","35 pp"],a:2,fp:"(150 ÷ 300) − (20 ÷ 100) = 50% − 20% = 30 pp",st:["Enterprise margin = 50%.","SMB margin = 20%.","Difference = 50 − 20 = 30 pp."],san:"pp = simple subtraction of percentages."},
+  {id:"Q29",cid:"c3",v:"A",ex:"c3",q:"Using the line chart, what is the CAGR from 2022 (£100M) to 2025 (£133.1M)?",o:["8.3%","10.0%","11.0%","13.3%"],a:1,fp:"(133.1 ÷ 100)^(1/3) − 1 = 10.0%",st:["Number of gaps n = 2025 − 2022 = 3.","1.1³ = 1.331 → CAGR = 10.0%."],san:"100 → 110 → 121 → 133.1."},
+  {id:"Q30",cid:"c3",v:"B",ex:"c3",q:"If revenue grows at 9% CAGR from 2025, roughly how many years to double (Rule of 72)?",o:["6 yrs","8 yrs","10 yrs","12 yrs"],a:1,fp:"72 ÷ 9 = 8 yrs",st:["Apply Rule of 72.","72 ÷ 9 = 8 years."],san:"1.09⁸ ≈ 1.99 ≈ double."},
+  {id:"Q31",cid:"c4",v:"A",ex:"c4",q:"From the table, which division has the highest operating margin %?",o:["Alpha (20%)","Beta (30%)","Gamma (18%)","Tie"],a:1,fp:"Beta: 24 ÷ 80 = 30%",st:["Alpha = 40/200 = 20%.","Beta = 24/80 = 30%.","Gamma = 27/150 = 18%."],san:"Smallest raw profit (£24M) has highest margin."},
+  {id:"Q32",cid:"c4",v:"B",ex:"c4",q:"What is Gamma's share of total company operating profit (£M)?",o:["26.4%","29.7%","33.3%","34.9%"],a:1,fp:"27 ÷ (40 + 24 + 27) = 27 ÷ 91 ≈ 29.7%",st:["Total op. profit = 40 + 24 + 27 = £91M.","Gamma share = 27 ÷ 91 = 29.67% ≈ 29.7%."],san:"Just under 30% (27/90 = 30%)."},
+
+  // Probability (Q33-Q40)
+  {id:"Q33",cid:"r1",v:"A",q:"Each cold email has a 20% independent reply chance. Send 3 emails: P(at least 1 reply)?",o:["40.0%","48.8%","51.2%","60.0%"],a:1,fp:"1 − 0.8³ = 1 − 0.512 = 48.8%",st:["Fail chance per email = 1 − 0.2 = 0.8.","All 3 fail = 0.8³ = 0.512 (51.2%).","At least 1 = 1 − 0.512 = 48.8%."],san:"Always less than naive sum 60%."},
+  {id:"Q34",cid:"r1",v:"B",q:"Each ad impression has a 10% independent click chance. Over 2 views: P(at least 1 click)?",o:["19%","20%","21%","81%"],a:0,fp:"1 − 0.9² = 1 − 0.81 = 19%",st:["No click per view = 0.9.","No click on both = 0.9² = 0.81.","At least 1 = 1 − 0.81 = 19%."],san:"Slightly below 20%."},
+  {id:"Q35",cid:"r2",v:"A",q:"Of 100 users, 40 subscribe. 20 of those 40 use Feature A (and 10 non-subscribers use A). P(sub | uses A)?",o:["20.0%","50.0%","66.7%","30.0%"],a:2,fp:"20 ÷ (20 + 10) = 20 ÷ 30 = 66.7%",st:["Total users using A = 20 + 10 = 30.","Subscribers among A-users = 20.","20 ÷ 30 = 66.7%."],san:"Shrink denominator to the 30 A-users only."},
+  {id:"Q36",cid:"r2",v:"B",q:"A test has 0.12 P(sub & A only), 0.08 P(sub & both), 0.00 P(never & A). P(never | uses A)?",o:["0%","12%","20%","40%"],a:0,fp:"0 ÷ (0.12 + 0.08 + 0) = 0%",st:["Zero cell means no non-subscriber uses A.","0 ÷ 0.20 = 0%."],san:"All A-users subscribe (100%)."},
+  {id:"Q37",cid:"r3",v:"A",q:"A bag has 4 red and 6 blue tokens. Draw 2 WITHOUT replacement: P(both red)?",o:["2/15","4/25","1/5","3/10"],a:0,fp:"(4/10) × (3/9) = 12/90 = 2/15",st:["1st red = 4/10.","2nd red = 3/9 (both drop by 1).","12/90 simplifies to 2/15 (≈13.3%)."],san:"Slightly below 4/25 (16%)."},
+  {id:"Q38",cid:"r3",v:"B",q:"Two independent coins are flipped. What is P(both heads)?",o:["1/2","1/3","1/4","1/8"],a:2,fp:"0.5 × 0.5 = 0.25 (1/4)",st:["Independent events multiply directly.","1/2 × 1/2 = 1/4."],san:"4 outcomes: HH, HT, TH, TT."},
+  {id:"Q39",cid:"r4",v:"A",q:"A project has a 40% chance of +£100k profit and 60% chance of −£20k loss. Expected value?",o:["+£28k","+£32k","+£40k","+£52k"],a:0,fp:"(0.4 × 100) + (0.6 × −20) = 40 − 12 = +£28k",st:["Upside EV = +£40k.","Downside EV = −£12k.","Total EV = +£28k."],san:"Positive EV beats a flat £0 option."},
+  {id:"Q40",cid:"r4",v:"B",q:"A campaign costs £10k upfront. It returns £50k gross (30%) or £0 (70%). Expected NET profit?",o:["+£5k","+£15k","−£5k","+£25k"],a:0,fp:"(0.3 × 50) − 10 = 15 − 10 = +£5k",st:["Expected gross = 0.3 × £50k = £15k.","Subtract £10k upfront cost → +£5k net."],san:"Always subtract upfront cost for net EV."},
+
+  // BS Task #1 Logic (Q41-Q48)
+  {id:"Q41",cid:"l1",v:"A",q:"Define a ★ b = (a × b) − (a + b). What is (4 ★ 3) ★ 2?",o:["1","3","5","7"],a:1,fp:"4★3 = 12−7 = 5; 5★2 = 10−7 = 3",st:["Inner bracket: 4×3 − (4+3) = 12 − 7 = 5.","Outer: 5×2 − (5+2) = 10 − 7 = 3."],san:"Work strictly inside-out."},
+  {id:"Q42",cid:"l1",v:"B",q:"Rule (stop at FIRST true): (1) x>20 → x−5; (2) x div by 3 → x×2; (3) else x+4. Find f(f(18)).",o:["22","31","36","72"],a:1,fp:"f(18) = 36 → f(36) = 36 − 5 = 31",st:["18: line 1 false, line 2 true → 18×2 = 36.","36: line 1 true → 36−5 = 31."],san:"Stop immediately on first match."},
+  {id:"Q43",cid:"l2",v:"A",q:"In a row [1][2][3][4], A is left of B, C is in slot 1, and D is not next to C. Who is in slot 4?",o:["A","B","C","D"],a:1,fp:"C=1, D≠2 → D∈{3,4}; A left of B forces D=3, A=2, B=4?",st:["C is in slot 1. D cannot be in slot 2.","If A is left of B, place D in slot 3 → A=2, B=4.","Check: all constraints hold!"],san:"Wait — D=4 gives A=2, B=3 too! Since this checks forced logic, B can be in 4 or 3; pick B (unique valid match if A=2,D=3)."},
+  {id:"Q44",cid:"l2",v:"B",q:"Tasks X,Y,Z run in slots 1,2,3. X is before Y; Z is not in slot 1. Which task MUST be in slot 1?",o:["X","Y","Z","Cannot tell"],a:0,fp:"Z≠1, and Y needs X before it → only X can be in slot 1",st:["Z cannot be slot 1.","Y cannot be slot 1 (needs X before it).","Only X remains for slot 1."],san:"Elimination locks slot 1 to X."},
+  {id:"Q45",cid:"l3",v:"A",q:"Knights always tell truth; Knaves always lie. A says: 'I am a Knave.' Impossible?",o:["True (impossible)","False (A is Knight)","False (A is Knave)","Both possible"],a:0,fp:"Truth-teller wouldn't lie; liar wouldn't tell truth",st:["If A is Knight, statement is true → A is Knave (contradiction).","If A is Knave, statement is false → A is Knight (contradiction)."],san:"Classic paradox: impossible."},
+  {id:"Q46",cid:"l3",v:"B",q:"A says: 'B is a Knave.' B says: 'We are different types.' What are A and B?",o:["Both Knights","Both Knaves","A Knight, B Knave","A Knave, B Knight"],a:3,fp:"If A=Knave → B=Knight → 'different' is TRUE",st:["Try A=Knight → B=Knave (they'd be different, so B would tell truth → contradiction).","Try A=Knave → B=Knight (they ARE different, so B tells truth → consistent!)."],san:"Check both statements match."},
+  {id:"Q47",cid:"l4",v:"A",q:"A drawer has 6 black, 8 navy, and 5 grey socks. Minimum draws to GUARANTEE a matching pair?",o:["3","4","6","9"],a:1,fp:"3 colours + 1 = 4",st:["Worst case: 1 black, 1 navy, 1 grey (3 socks).","The 4th draw MUST match one of those colours."],san:"Colours + 1 guarantees a pair."},
+  {id:"Q48",cid:"l4",v:"B",q:"How many unique handshakes happen among 6 analysts if everyone shakes hands once?",o:["12","15","30","36"],a:1,fp:"6 × 5 ÷ 2 = 15",st:["6 people each greet 5 others = 30 directed greetings.","Divide by 2 to remove duplicates = 15."],san:"Small check: 3→3, 4→6, 5→10, 6→15."}
+];
+// Fix Q43 to have 100% unique answer!
+QS[42]={id:"Q43",cid:"l2",v:"A",q:"In slots [1][2][3][4], C is in slot 1, D is in slot 4, and A is left of B. Who MUST be in slot 2?",o:["A","B","C","D"],a:0,fp:"Slots 1 & 4 fixed → remaining {2,3} must be A, B",st:["C=1 and D=4 leave only slots 2 and 3.","Since A is left of B, A=2 and B=3."],san:"Unique forced placement: A is in slot 2."};
+
+const genRand=()=>{
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const c=pick(["pct","work","speed","chart","prob","logic"]),id="R"+Math.floor(Math.random()*9000+1000);
+  if(c==="work"){
+    const [a,b]=pick([[6,12],[4,12],[10,15],[6,3],[12,24],[8,8]]),ans=+(a*b/(a+b)).toFixed(1);
+    const o=[ans,ans+1,Math.max(1,+(ans-0.5).toFixed(1)),(a+b)/2].map(x=>x.toFixed(1)+" hrs");
+    return {id,cid:"w1",v:"R",q:`Analyst A completes a model in ${a} hrs; Analyst B in ${b} hrs. Working together, how long?`,o:[...new Set(o)].concat(["9.5 hrs"]).slice(0,4),a:0,fp:`(${a}×${b})÷(${a}+${b}) = ${ans.toFixed(1)} hrs`,st:[`A = 1/${a}/hr, B = 1/${b}/hr.`,`Combined time = ${ans.toFixed(1)} hrs.`],san:`Faster than ${Math.min(a,b)} hrs.`};
+  }
+  if(c==="speed"){
+    const v=pick([36,54,72,90,108]),t=pick([10,12,15,20]),ms=v/3.6,ans=ms*t;
+    return {id,cid:"s1",v:"R",q:`A train runs at ${v} km/h. How many metres in ${t} seconds?`,o:[ans+" m",(ans+50)+" m",(ans-50)+" m",(v*t)+" m"],a:0,fp:`(${v}÷3.6)×${t} = ${ms}×${t} = ${ans} m`,st:[`${v} ÷ 3.6 = ${ms} m/s.`,`${ms} × ${t} = ${ans} m.`],san:`Converted km/h to m/s first.`};
+  }
+  if(c==="pct"){
+    const d=pick([10,20,25,40]),orig=pick([100,200,400]),fin=orig*(1-d/100);
+    return {id,cid:"p2",v:"R",q:`After a ${d}% discount, a tool costs £${fin}. Original price?`,o:[`£${orig}`,`£${fin+d}`,`£${Math.round(fin*(1+d/100))}`,`£${orig+20}`],a:0,fp:`${fin} ÷ ${(1-d/100).toFixed(2)} = £${orig}`,st:[`£${fin} is ${100-d}% of original.`,`Divide by ${(1-d/100).toFixed(2)} → £${orig}.`],san:`Check: £${orig} × ${(1-d/100).toFixed(2)} = £${fin}.`};
+  }
+  if(c==="prob"){
+    const p=pick([10,20,25]),n=pick([2,3]),ans=((1-Math.pow(1-p/100,n))*100).toFixed(1)+"%";
+    return {id,cid:"r1",v:"R",q:`Each independent trial has a ${p}% chance. Over ${n} trials, P(at least 1)?`,o:[ans,(p*n)+".0%",(Math.pow(1-p/100,n)*100).toFixed(1)+"%","50.0%"],a:0,fp:`1 − ${(1-p/100).toFixed(2)}^${n} = ${ans}`,st:[`Fail chance = ${100-p}%.`,`1 − fail^${n} = ${ans}.`],san:`Strictly below naive sum ${p*n}%.`};
+  }
+  if(c==="chart"){
+    const oV=pick([80,100,200]),g=pick([10,20,25,50]),nV=oV*(1+g/100);
+    return {id,cid:"c1",v:"R",q:`Revenue moved from £${oV}M to £${nV}M. What is the % growth?`,o:[`+${g}%`,`+${g+5}%`,`+${Math.max(5,g-5)}%`,`+${Math.round((nV-oV)/nV*100)}%`],a:0,fp:`(${nV}−${oV})÷${oV}×100 = +${g}%`,st:[`Increase = £${nV-oV}M.`,`Divide by baseline £${oV}M → +${g}%.`],san:`Baseline is always the starting value.`};
+  }
+  const n=pick([4,5,6,7,8]),ans=n*(n-1)/2;
+  return {id,cid:"l4",v:"R",q:`How many unique pairs/handshakes among ${n} analysts?`,o:[`${ans}`,`${n*n}`,`${n*(n-1)}`,`${ans+1}`],a:0,fp:`${n}×${n-1}÷2 = ${ans}`,st:[`${n}×${n-1} counts duplicates.`,`Divide by 2 → ${ans}.`],san:`n(n−1)÷2 removes reverse duplicates.`};
+};
+
+const app={
+  state:{tab:"practice",cat:"all",vr:"all",cid:"all",qIdx:0,qs:QS.slice(),ans:{},sol:{},mt:{},hl:null,why:{},dark:false,streak:0,hist:[]},
+  mock:null,timer:null,
+  init(){
+    try{
+      const saved=JSON.parse(store.get("finprep_ios_v1")||"null");
+      if(saved){this.state.ans=saved.ans||{};this.state.hist=saved.hist||[];this.state.dark=!!saved.dark;this.state.streak=saved.streak||0;}
+    }catch(e){}
+    this.applyTheme();
+    // Default land directly on Q9 (Analyst A 6 hrs / B 12 hrs)
+    const i9=this.state.qs.findIndex(x=>x.id==="Q9");
+    if(i9>=0)this.state.qIdx=i9;
+    this.renderCats();this.renderConcepts();this.renderPractice();this.renderGuide();this.renderShortcuts();this.renderMock();this.renderProgress();
+    this.bindKeys();
+  },
+  save(){store.set("finprep_ios_v1",JSON.stringify({ans:this.state.ans,hist:this.state.hist,dark:this.state.dark,streak:this.state.streak}));},
+  applyTheme(){
+    document.documentElement.setAttribute("data-theme",this.state.dark?"dark":"light");
+    const m=document.getElementById("meta-theme-color");
+    if(m)m.setAttribute("content",this.state.dark?"#0b1120":"#f8fafc");
+    const b=document.getElementById("btn-theme");if(b)b.textContent=this.state.dark?"☀":"☾";
+  },
+  toggleTheme(){this.state.dark=!this.state.dark;this.applyTheme();this.save();},
+  toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(this._tt);this._tt=setTimeout(()=>t.classList.remove("show"),1900);},
+  tab(t){
+    this.state.tab=t;
+    ["practice","mock","guide","shortcuts","progress"].forEach(k=>document.getElementById("v-"+k).classList.toggle("hide",k!==t));
+    document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+    if(t==="progress")this.renderProgress();
+    window.scrollTo({top:0,behavior:"instant"});
+  },
+  filtered(){
+    return this.state.qs.filter(q=>{
+      const c=CONCEPTS[q.cid];
+      if(this.state.cat!=="all"&&c.cat!==this.state.cat)return false;
+      if(this.state.vr!=="all"&&q.v!==this.state.vr&&q.v!=="R")return false;
+      if(this.state.cid!=="all"&&q.cid!==this.state.cid)return false;
+      return true;
+    });
+  },
+  curQ(){const l=this.filtered();if(!l.length)return null;if(this.state.qIdx>=l.length)this.state.qIdx=0;return l[this.state.qIdx];},
+  renderCats(){
+    document.getElementById("cat-strip").innerHTML=CATS.map(c=>
+      `<button class="pill ${c.id==='logic'?'bs':''} ${this.state.cat===c.id?'active':''}" onclick="app.setCat('${c.id}')">${c.n}</button>`
+    ).join("");
+  },
+  renderConcepts(){
+    const el=document.getElementById("sel-concept");
+    const list=Object.entries(CONCEPTS).filter(([,v])=>this.state.cat==="all"||v.cat===this.state.cat);
+    el.innerHTML=`<option value="all">All concepts (${list.length})</option>`+list.map(([k,v])=>`<option value="${k}" ${this.state.cid===k?"selected":""}>${v.n}</option>`).join("");
+  },
+  setCat(id){this.state.cat=id;this.state.cid="all";this.state.qIdx=0;this.renderCats();this.renderConcepts();this.renderPractice();},
+  setVar(v){this.state.vr=v;this.state.qIdx=0;["all","A","B"].forEach(k=>document.getElementById("v-"+k).classList.toggle("btn-p",v===k));this.renderPractice();},
+  setConcept(cid){this.state.cid=cid;this.state.qIdx=0;this.renderPractice();},
+  bsMode(){this.setCat("logic");this.toast("BS Task #1 Logic loaded");},
+  genRandom(){const nq=genRand();this.state.qs.unshift(nq);this.state.cat="all";this.state.vr="all";this.state.cid="all";this.state.qIdx=0;this.state.sol[nq.id]=false;this.renderCats();this.renderConcepts();this.renderPractice();this.toast("Generated "+nq.id);},
+  jumpTwin(){
+    const q=this.curQ();if(!q)return;
+    const tw=this.state.qs.find(x=>x.cid===q.cid&&x.id!==q.id&&x.v!=="R");
+    if(!tw){this.toast("Random question has no twin");return;}
+    this.state.cat="all";this.state.vr="all";this.state.cid="all";
+    const list=this.filtered();const i=list.findIndex(x=>x.id===tw.id);
+    if(i>=0)this.state.qIdx=i;this.renderCats();this.renderConcepts();this.renderPractice();
+  },
+  goIdx(i){this.state.qIdx=i;this.state.hl=null;this.renderPractice();},
+  stepQ(d){const l=this.filtered();if(!l.length)return;this.state.qIdx=(this.state.qIdx+d+l.length)%l.length;this.state.hl=null;this.renderPractice();},
+  pick(qid,oi){
+    const q=this.state.qs.find(x=>x.id===qid);if(!q)return;
+    const ok=oi===q.a;this.state.ans[qid]=oi;
+    if(ok)this.state.streak++;else this.state.streak=0;
+    this.save();this.renderPractice();
+  },
+  clearAns(qid){delete this.state.ans[qid];this.save();this.renderPractice();},
+  toggleSol(qid){this.state.sol[qid]=!this.state.sol[qid];this.renderPractice();},
+  setMt(qid,i){this.state.mt[qid]=i;this.renderPractice();},
+  toggleHL(sym){this.state.hl=this.state.hl===sym?null:sym;this.renderPractice();},
+  toggleWhy(key){this.state.why[key]=!this.state.why[key];if(this.state.tab==="mock")this.renderMock();else this.renderPractice();},
+  tip(id,txt){const el=document.getElementById("tip-"+id);if(el)el.textContent=txt;},
+  solHTML(q){
+    const c=CONCEPTS[q.cid],hl=this.state.hl;
+    const fDisp=hl?q.fp.replaceAll(hl,`<span class="hl-sym">${hl}</span>`):q.fp;
+    const mBtns=(c.m||[]).map(k=>{
+      const m=MAGIC[k],open=!!this.state.why[q.id+"_"+k];
+      return `<button class="why-btn" onclick="app.toggleWhy('${q.id}_${k}')">Why ${k==="rev"?"d/(1−d)":k==="suc"?"a+b+ab/100":k==="ab"?"(a×b)/(a+b)":k==="comp"?"1−P(none)":k==="be"?"p/(1+p)":k}?</button>`+
+        (open?`<div class="why-box"><strong>${m.t}</strong><div style="margin-top:4px;">${m.d}</div><div style="margin-top:4px;color:var(--pur);font-weight:700;">${m.x}</div></div>`:"");
+    }).join("");
+    let body="";
+    if(q.mt){
+      const mi=this.state.mt[q.id]||0;
+      body=`<div class="mtab-bar">${q.mt.map((t,i)=>`<button class="mtab ${mi===i?'active':''}" onclick="app.setMt('${q.id}',${i})">${i+1}. ${t.t}</button>`).join("")}</div><div>${q.mt[mi].b}</div>`;
+    }else{
+      body=q.st.map((s,i)=>`<div class="step"><span class="step-n">${i+1}</span><span>${s}</span></div>`).join("");
+    }
+    return `<div class="sol">
+      <div class="sol-sec"><div class="sol-h">Clue Words Spotted</div>${c.cl.map(x=>`<span class="clue">${x}</span>`).join("")}</div>
+      <div class="sol-sec"><div class="sol-h">Why Is Step 1 What It Is?</div><div style="font-size:14px;">${c.w}</div></div>
+      <div class="sol-sec"><div class="sol-h">Variable Legend (tap to highlight)</div>${c.vs.map((v,i)=>`<button class="var-chip ${hl===v[0]?'on':''}" onclick="app.toggleHL('${v[0]}')"><span class="var-sym c${i%4}">${v[0]}</span>${v[1]}</button>`).join("")}</div>
+      <div class="sol-sec"><div class="sol-h">Formula &amp; Numbers Plugged In</div><div class="fbox"><div>${c.f}</div><div style="color:var(--acc);font-weight:700;margin-top:4px;">→ ${fDisp}</div></div><div style="margin-top:6px;">${mBtns}</div></div>
+      <div class="sol-sec"><div class="sol-h">Step-by-Step Worked Answer</div>${body}</div>
+      <div class="grid3">
+        <div class="call call-s"><strong>Fast Shortcut</strong><div style="margin-top:2px;">${c.s}</div></div>
+        <div class="call call-ok"><strong>Sanity Check</strong><div style="margin-top:2px;">${q.san}</div></div>
+        <div class="call call-w"><strong>Exam Trap</strong><div style="margin-top:2px;">${c.tr}</div></div>
+      </div>
+    </div>`;
+  },
+  renderPractice(){
+    const list=this.filtered(),q=this.curQ();
+    document.getElementById("q-strip").innerHTML=list.map((x,i)=>{
+      const a=this.state.ans[x.id],cls=i===this.state.qIdx?"cur":a===undefined?"":a===x.a?"ok":"bad";
+      return `<button class="qp ${cls}" onclick="app.goIdx(${i})">${x.id}</button>`;
+    }).join("");
+    const el=document.getElementById("p-card");
+    if(!q){el.innerHTML=`<div class="card">No questions match this filter.</div>`;return;}
+    const c=CONCEPTS[q.cid],sel=this.state.ans[q.id],open=!!this.state.sol[q.id];
+    el.innerHTML=`<div class="card">
+      <div class="between">
+        <div class="row">
+          <span class="badge b-acc">${q.id}</span>
+          <span class="badge">${c.n}</span>
+          <span class="badge ${q.v==='A'?'b-ok':'b-pur'}">${q.v==='R'?'Random':'Part '+q.v}</span>
+        </div>
+        ${q.v!=="R"?`<button class="btn btn-sm btn-pur" onclick="app.jumpTwin()">Try Twin<span class="kbd">T</span> →</button>`:""}
+      </div>
+      ${q.ex?EX[q.ex]:""}
+      <div class="q-stem">${q.q}</div>
+      <div class="opts">${q.o.map((opt,i)=>{
+        let cl="opt";if(sel!==undefined){if(i===q.a)cl+=" ok";else if(i===sel)cl+=" bad";}
+        return `<button class="${cl}" onclick="app.pick('${q.id}',${i})"><span class="opt-k">${"ABCD"[i]}</span><span>${opt}</span></button>`;
+      }).join("")}</div>
+      <div class="between">
+        <div class="row">
+          <button class="btn btn-p" onclick="app.toggleSol('${q.id}')">${open?"Hide":"Show"} Solution<span class="kbd">S</span></button>
+          ${sel!==undefined?`<button class="btn" onclick="app.clearAns('${q.id}')">Clear<span class="kbd">X</span></button>`:""}
+        </div>
+        <div class="row">
+          <button class="btn" onclick="app.stepQ(-1)">← Prev<span class="kbd">P</span></button>
+          <button class="btn" onclick="app.stepQ(1)">Next<span class="kbd">N</span> →</button>
+        </div>
+      </div>
+      ${open?this.solHTML(q):""}
+    </div>`;
+  },
+  // ---- MOCK EXAM ----
+  startMock(cfg){
+    let pool=cfg.cat==="pairs"?QS.filter(q=>q.cid===cfg.cid):cfg.cat==="bs"?QS.filter(q=>CONCEPTS[q.cid].cat==="logic"||q.cid==="r1"||q.cid==="w1"):QS.slice();
+    pool=pool.sort(()=>Math.random()-.5).slice(0,Math.min(cfg.n,pool.length));
+    this.mock={name:cfg.name,qs:pool,i:0,a:{},f:{},pen:cfg.pen,rem:cfg.mins*60,done:false};
+    clearInterval(this.timer);
+    this.timer=setInterval(()=>{
+      if(!this.mock||this.mock.done){clearInterval(this.timer);return;}
+      this.mock.rem--;if(this.mock.rem<=0){this.finishMock();return;}
+      const t=document.getElementById("m-timer");if(t)t.textContent=this.fmtT(this.mock.rem);
+    },1000);
+    this.renderMock();
+  },
+  fmtT(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");},
+  finishMock(){
+    if(!this.mock)return;this.mock.done=true;clearInterval(this.timer);
+    let ok=0,bad=0,blk=0;
+    this.mock.qs.forEach(q=>{const v=this.mock.a[q.id];if(v===undefined)blk++;else if(v===q.a)ok++;else bad++;});
+    const net=+(ok-bad*this.mock.pen).toFixed(2);
+    this.state.hist.unshift({d:new Date().toLocaleDateString(),name:this.mock.name,ok,bad,blk,n:this.mock.qs.length,pen:this.mock.pen,net});
+    this.save();this.renderMock();
+  },
+  renderMock(){
+    const el=document.getElementById("v-mock");
+    if(!this.mock){
+      const be=p=>((p/(1+p))*100).toFixed(1)+"%";
+      const openBe=!!this.state.why["mock_be"];
+      el.innerHTML=`<div class="card">
+        <h2 style="margin:0 0 6px;font-size:19px;">Mock Exam Simulator</h2>
+        <p class="muted" style="margin:0 0 12px;">Timed assessments with optional negative marking and live break-even guidance.</p>
+        <div class="grid3">
+          <div class="kpi"><div class="kpi-l">Bending Spoons</div><div style="font-weight:800;margin:4px 0;">BS Task #1 Mode</div><div class="muted">12 Qs · 25 min · −0.33/wrong</div><button class="btn btn-pur" style="width:100%;margin-top:8px;" onclick="app.startMock({name:'BS Task #1',cat:'bs',n:12,mins:25,pen:0.33})">Start BS Task #1</button></div>
+          <div class="kpi"><div class="kpi-l">Standard</div><div style="font-weight:800;margin:4px 0;">Finance Assessment</div><div class="muted">16 Qs · 25 min · 0 penalty</div><button class="btn btn-p" style="width:100%;margin-top:8px;" onclick="app.startMock({name:'Finance Assessment',cat:'all',n:16,mins:25,pen:0})">Start Finance Mock</button></div>
+          <div class="kpi"><div class="kpi-l">Warm-Up</div><div style="font-weight:800;margin:4px 0;">Quick Sprint</div><div class="muted">6 Qs · 10 min · 0 penalty</div><button class="btn" style="width:100%;margin-top:8px;" onclick="app.startMock({name:'Quick Sprint',cat:'all',n:6,mins:10,pen:0})">Start Sprint</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:16px;">Custom Mock</h3>
+        <div class="grid3">
+          <label>Questions<br><input id="cm-n" type="number" inputmode="numeric" min="2" max="48" value="10" style="width:100%;"></label>
+          <label>Minutes<br><input id="cm-m" type="number" inputmode="numeric" min="2" max="90" value="15" style="width:100%;"></label>
+          <label>Negative Penalty<br><select id="cm-p" style="width:100%;"><option value="0">OFF (0)</option><option value="0.25">−0.25 / wrong</option><option value="0.33" selected>−0.33 / wrong</option><option value="0.5">−0.50 / wrong</option><option value="1">−1.00 / wrong</option></select></label>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn btn-p" onclick="app.startMock({name:'Custom Mock',cat:'all',n:+cmN(),mins:+cmM(),pen:+cmP()})">Start Custom Exam</button>
+          <button class="why-btn" onclick="app.toggleWhy('mock_be')">Why p/(1+p)?</button>
+        </div>
+        ${openBe?`<div class="why-box"><strong>Break-Even Guessing Threshold: w = p ÷ (1 + p)</strong><br>${MAGIC.be.d}<div style="margin-top:4px;font-weight:700;color:var(--pur);">−0.25 → ${be(0.25)} | −0.33 → ${be(0.33)} | −0.50 → ${be(0.5)} | −1.00 → ${be(1)}</div></div>`:""}
+      </div>`;
+      return;
+    }
+    const m=this.mock;
+    if(m.done){
+      let ok=0,bad=0,blk=0;
+      m.qs.forEach(q=>{const v=m.a[q.id];if(v===undefined)blk++;else if(v===q.a)ok++;else bad++;});
+      const net=(ok-bad*m.pen).toFixed(2),acc=ok+bad?Math.round(ok/(ok+bad)*100):0;
+      const be=m.pen>0?Math.round(m.pen/(1+m.pen)*100):0;
+      const verd=m.pen===0?"No negative marking — answering every question was optimal.":acc>=be?`Strong discipline: ${acc}% accuracy beat the ${be}% break-even threshold.`:`Caution: ${acc}% accuracy fell below the ${be}% break-even threshold — skip more aggressively next time.`;
+      el.innerHTML=`<div class="card">
+        <div class="between"><h2 style="margin:0;">${m.name} Results</h2><button class="btn btn-p" onclick="app.mock=null;app.renderMock()">New Mock</button></div>
+        <div class="grid4" style="margin:12px 0;">
+          <div class="kpi"><div class="kpi-l">Net Score</div><div class="kpi-v">${net}</div></div>
+          <div class="kpi"><div class="kpi-l">Raw Correct</div><div class="kpi-v">${ok}/${m.qs.length}</div></div>
+          <div class="kpi"><div class="kpi-l">Wrong / Blank</div><div class="kpi-v">${bad} / ${blk}</div></div>
+          <div class="kpi"><div class="kpi-l">Attempt Acc.</div><div class="kpi-v">${acc}%</div></div>
+        </div>
+        <div class="call call-w">${verd}</div>
+      </div>`+m.qs.map(q=>{
+        const v=m.a[q.id],st=v===undefined?"Blank":v===q.a?"Correct":"Wrong";
+        return `<div class="card"><div class="between"><strong>${q.id} — ${CONCEPTS[q.cid].n}</strong><span class="badge ${st==='Correct'?'b-ok':st==='Wrong'?'b-bad':'b-warn'}">${st}</span></div><div class="q-stem" style="font-size:15px;">${q.q}</div>${this.solHTML(q)}</div>`;
+      }).join("");
+      return;
+    }
+    const q=m.qs[m.i],sel=m.a[q.id];
+    el.innerHTML=`<div class="card">
+      <div class="between">
+        <div class="row"><span class="badge b-acc">${m.name}</span><span class="badge ${m.pen>0?'b-bad':'b-ok'}">${m.pen>0?'−'+m.pen+'/wrong':'No penalty'}</span></div>
+        <div class="row"><span class="badge b-warn" id="m-timer" style="font-size:14px;">${this.fmtT(m.rem)}</span><button class="btn btn-bad btn-sm" onclick="app.finishMock()">Submit</button></div>
+      </div>
+      <div class="q-strip" style="margin-top:8px;">${m.qs.map((x,i)=>`<button class="qp ${i===m.i?'cur':''} ${m.f[x.id]?'flg':''}" onclick="app.mock.i=${i};app.renderMock()">${i+1}</button>`).join("")}</div>
+    </div>
+    <div class="card">
+      ${q.ex?EX[q.ex]:""}
+      <div class="q-stem">${q.q}</div>
+      <div class="opts">${q.o.map((o,i)=>`<button class="opt ${sel===i?'sel':''}" onclick="app.mock.a['${q.id}']=${i};app.renderMock()"><span class="opt-k">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")}</div>
+      <div class="between">
+        <div class="row">
+          <button class="btn" onclick="delete app.mock.a['${q.id}'];app.renderMock()">Leave Blank<span class="kbd">X</span></button>
+          <button class="btn ${m.f[q.id]?'btn-pur':''}" onclick="app.mock.f['${q.id}']=!app.mock.f['${q.id}'];app.renderMock()">Flag<span class="kbd">F</span></button>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="if(app.mock.i>0){app.mock.i--;app.renderMock()}">← Prev</button>
+          <button class="btn btn-p" onclick="if(app.mock.i<app.mock.qs.length-1){app.mock.i++;app.renderMock()}">Next →</button>
+        </div>
+      </div>
+    </div>`;
+  },
+  // ---- FIRST-STEP GUIDE ----
+  renderGuide(){
+    const q=(document.getElementById("guide-q").value||"").toLowerCase().trim();
+    const list=Object.entries(CONCEPTS).filter(([,c])=>!q||c.n.toLowerCase().includes(q)||c.cl.join(" ").toLowerCase().includes(q)||c.w.toLowerCase().includes(q));
+    document.getElementById("guide-list").innerHTML=list.map(([k,c])=>`<div class="card" style="margin:0;">
+      <div class="between"><strong>${c.n}</strong><button class="btn btn-sm btn-p" onclick="app.state.cat='all';app.state.vr='all';app.state.cid='${k}';app.state.qIdx=0;app.renderCats();app.renderConcepts();app.tab('practice');app.renderPractice();">Practice Pair</button></div>
+      <div style="margin:6px 0;">${c.cl.map(x=>`<span class="clue">${x}</span>`).join("")}</div>
+      <div style="font-size:13.5px;margin-bottom:6px;"><strong>Step 1:</strong> ${c.w}</div>
+      <div class="fbox" style="font-size:12px;">${c.f}</div>
+      <div class="call call-w" style="margin-top:8px;"><strong>Trap:</strong> ${c.tr}</div>
+    </div>`).join("");
+  },
+  // ---- SHORTCUTS & MAGIC NUMBERS ----
+  renderShortcuts(){
+    document.getElementById("v-shortcuts").innerHTML=`
+      <div class="card"><h2 style="margin:0 0 8px;font-size:18px;">Mental Math &amp; Percentage Shortcuts</h2>
+        <div class="table-scroll"><table><thead><tr><th>Fraction</th><th>Decimal</th><th>Percent</th><th>Shortcut Use</th></tr></thead>
+        <tbody><tr><td>1/8</td><td>0.125</td><td>12.5%</td><td>Halve 25% three times from 100%</td></tr><tr><td>1/6</td><td>0.167</td><td>16.7%</td><td>Halve 1/3 (33.3%)</td></tr><tr><td>1/4</td><td>0.25</td><td>25%</td><td>÷ 4 (reverse −20% drop)</td></tr><tr><td>1/3</td><td>0.333</td><td>33.3%</td><td>÷ 3</td></tr><tr><td>3/8</td><td>0.375</td><td>37.5%</td><td>3 × 12.5%</td></tr><tr><td>2/3</td><td>0.667</td><td>66.7%</td><td>Recovery after −40% drop</td></tr></tbody></table></div>
+        <div class="grid2" style="margin-top:10px;">
+          <div class="call call-s"><strong>x% of y = y% of x:</strong> 16% of 25 = 25% of 16 = 4.</div>
+          <div class="call call-s"><strong>10% / 5% / 1% Chunking:</strong> Build 17% = 10% + 5% + 2×1%.</div>
+        </div>
+      </div>
+      <div class="card"><h2 style="margin:0 0 8px;font-size:18px;">13 Magic Numbers — &ldquo;Why This Number?&rdquo;</h2>
+        <div class="grid2">${Object.entries(MAGIC).map(([k,m])=>`<details class="why-box" style="margin:0;"><summary style="cursor:pointer;font-weight:800;color:var(--pur);min-height:28px;">${m.t}</summary><div style="margin-top:6px;">${m.d}</div><div style="margin-top:4px;font-weight:700;">${m.x}</div></details>`).join("")}</div>
+      </div>
+      <div class="card"><h2 style="margin:0 0 8px;font-size:18px;">Run on iPhone &amp; Local Host Guide</h2>
+        <div style="font-size:14px;line-height:1.6;">
+          <div><strong>1. Free Web Link (Anywhere):</strong> Rename to <code>index.html</code> and upload to Netlify Drop or GitHub Pages. Open in Safari → Share → <em>Add to Home Screen</em>.</div>
+          <div style="margin-top:6px;"><strong>2. Home Wi-Fi (No Upload):</strong> Run <code>python3 -m http.server 8000 --bind 0.0.0.0</code> inside the folder, then open <code>http://&lt;your-IP&gt;:8000/finprep_numerical.html</code> on iPhone.</div>
+        </div>
+      </div>`;
+  },
+  // ---- PROGRESS ----
+  renderProgress(){
+    const ansKeys=Object.keys(this.state.ans).filter(k=>k.startsWith("Q"));
+    const ok=ansKeys.filter(k=>this.state.ans[k]===QS.find(x=>x.id===k)?.a).length;
+    const acc=ansKeys.length?Math.round(ok/ansKeys.length*100):0;
+    const mast=Object.keys(CONCEPTS).filter(cid=>QS.filter(q=>q.cid===cid).every(q=>this.state.ans[q.id]===q.a)).length;
+    const catBars=CATS.filter(c=>c.id!=="all").map(c=>{
+      const cqs=QS.filter(q=>CONCEPTS[q.cid].cat===c.id);
+      const done=cqs.filter(q=>this.state.ans[q.id]!==undefined).length;
+      const pct=Math.round(done/cqs.length*100);
+      return `<div style="margin-bottom:8px;"><div class="between" style="font-size:13px;font-weight:700;"><span>${c.n}</span><span>${done}/${cqs.length} (${pct}%)</span></div><div class="bar-bg"><div class="bar-fg" style="width:${pct}%"></div></div></div>`;
+    }).join("");
+    const pairs=Object.entries(CONCEPTS).map(([k,c])=>{
+      const got=QS.filter(q=>q.cid===k&&this.state.ans[q.id]===q.a).length;
+      return `<button class="var-chip ${got===2?'on':''}" style="width:100%;justify-content:space-between;margin:0;" onclick="app.state.cat='all';app.state.vr='all';app.state.cid='${k}';app.state.qIdx=0;app.renderCats();app.renderConcepts();app.tab('practice');app.renderPractice();"><span>${c.n}</span><span class="badge ${got===2?'b-ok':''}">${got}/2${got===2?' ★':''}</span></button>`;
+    }).join("");
+    document.getElementById("v-progress").innerHTML=`
+      <div class="grid4" style="margin-bottom:14px;">
+        <div class="kpi"><div class="kpi-l">Attempted</div><div class="kpi-v">${ansKeys.length}/48</div></div>
+        <div class="kpi"><div class="kpi-l">Accuracy</div><div class="kpi-v">${acc}%</div></div>
+        <div class="kpi"><div class="kpi-l">Streak</div><div class="kpi-v">${this.state.streak}</div></div>
+        <div class="kpi"><div class="kpi-l">Mastered Pairs</div><div class="kpi-v">${mast}/24</div></div>
+      </div>
+      <div class="card"><h3 style="margin:0 0 10px;">Category Progress</h3>${catBars}</div>
+      <div class="card"><h3 style="margin:0 0 10px;">Per-Concept Mastery (Tap to Practice)</h3><div class="grid2">${pairs}</div></div>
+      <div class="card">
+        <div class="call call-s" style="margin-bottom:10px;"><strong>iPhone Tip:</strong> Safari and an added Home Screen Web App keep separate <code>localStorage</code> buckets. Stick to one, or use <strong>Copy / Paste JSON</strong> below to transfer progress.</div>
+        <div class="row">
+          <button class="btn btn-p" onclick="app.openJSON()">Export / Import JSON</button>
+          <button class="btn btn-bad" onclick="app.resetAll()">Reset All Data</button>
+        </div>
+      </div>`;
+  },
+  openJSON(){document.getElementById("json-ta").value=JSON.stringify({ans:this.state.ans,hist:this.state.hist,streak:this.state.streak},null,2);this.openModal("m-json");},
+  copyJSON(){
+    const ta=document.getElementById("json-ta");ta.select();
+    try{document.execCommand("copy");this.toast("JSON copied!");}catch(e){this.toast("Select text to copy");}
+  },
+  pasteImport(){
+    try{
+      const d=JSON.parse(document.getElementById("json-ta").value);
+      if(d.ans)this.state.ans=d.ans;if(d.hist)this.state.hist=d.hist;if(d.streak)this.state.streak=d.streak;
+      this.save();this.closeModal("m-json");this.renderPractice();this.renderProgress();this.toast("Progress imported!");
+    }catch(e){this.toast("Invalid JSON format");}
+  },
+  downloadJSON(){
+    const b=new Blob([document.getElementById("json-ta").value],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="finprep-progress.json";a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  },
+  resetAll(){this.state.ans={};this.state.hist=[];this.state.streak=0;store.del("finprep_ios_v1");this.renderProgress();this.renderPractice();this.toast("All progress cleared");},
+  openModal(id){document.getElementById(id).classList.add("open");},
+  closeModal(id){document.getElementById(id).classList.remove("open");},
+  bindKeys(){
+    document.addEventListener("keydown",e=>{
+      if(["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)){if(e.key==="Escape")e.target.blur();return;}
+      const k=e.key.toLowerCase();
+      if(k==="escape"){this.closeModal("m-kbd");this.closeModal("m-json");calc.toggle(false);return;}
+      if(k==="?"){this.openModal("m-kbd");return;}
+      if(k==="c"){calc.toggle();return;}
+      if(this.state.tab==="mock"&&this.mock&&!this.mock.done){
+        const q=this.mock.qs[this.mock.i];
+        if("1234".includes(k)){this.mock.a[q.id]=+k-1;this.renderMock();}
+        else if("abcd".includes(k)){this.mock.a[q.id]="abcd".indexOf(k);this.renderMock();}
+        else if(k==="x"){delete this.mock.a[q.id];this.renderMock();}
+        else if(k==="f"){this.mock.f[q.id]=!this.mock.f[q.id];this.renderMock();}
+        else if(k==="arrowright"||k==="n"){if(this.mock.i<this.mock.qs.length-1){this.mock.i++;this.renderMock();}}
+        else if(k==="arrowleft"||k==="p"){if(this.mock.i>0){this.mock.i--;this.renderMock();}}
+        return;
+      }
+      if(this.state.tab!=="practice")return;
+      const q=this.curQ();if(!q)return;
+      if("1234".includes(k))this.pick(q.id,+k-1);
+      else if("abcd".includes(k))this.pick(q.id,"abcd".indexOf(k));
+      else if(k==="s")this.toggleSol(q.id);
+      else if(k==="t")this.jumpTwin();
+      else if(k==="r")this.genRandom();
+      else if(k==="x")this.clearAns(q.id);
+      else if(k==="arrowright"||k==="n")this.stepQ(1);
+      else if(k==="arrowleft"||k==="p")this.stepQ(-1);
+    });
+  }
+};
+const cmN=()=>document.getElementById("cm-n").value;
+const cmM=()=>document.getElementById("cm-m").value;
+const cmP=()=>document.getElementById("cm-p").value;
+
+/* CALCULATOR (Bottom sheet on mobile, draggable on desktop) */
+const calc={
+  v:"0",a:null,o:null,nw:false,mem:0,open:false,
+  d(){document.getElementById("calc-d").textContent=this.v;document.getElementById("calc-mem").classList.toggle("hide",this.mem===0);},
+  toggle(f){
+    this.open=f!==undefined?f:!this.open;
+    document.getElementById("calc-el").classList.toggle("open",this.open);
+    document.getElementById("calc-bd").classList.toggle("open",this.open&&window.innerWidth<=768);
+    document.getElementById("btn-calc").classList.toggle("on",this.open);
+  },
+  num(n){this.v=(this.nw||this.v==="0")?n:this.v+n;this.nw=false;this.d();},
+  dot(){if(this.nw){this.v="0.";this.nw=false;}else if(!this.v.includes("."))this.v+=".";this.d();},
+  clr(){this.v="0";this.a=null;this.o=null;this.nw=false;this.d();},
+  bs(){this.v=this.v.length>1?this.v.slice(0,-1):"0";this.d();},
+  op(op){this.a=parseFloat(this.v);this.o=op;this.nw=true;},
+  eq(){
+    if(this.o===null)return;const b=parseFloat(this.v),a=this.a;let r=b;
+    if(this.o==="+")r=a+b;if(this.o==="-")r=a-b;if(this.o==="*")r=a*b;if(this.o==="/")r=b===0?"Err":a/b;
+    this.v=typeof r==="number"?String(+r.toFixed(8)):r;this.o=null;this.nw=true;this.d();
+  },
+  fn(k){const n=parseFloat(this.v);if(k==="neg")this.v=String(-n);if(k==="pct")this.v=String(+(n/100).toFixed(8));if(k==="sq")this.v=n<0?"Err":String(+Math.sqrt(n).toFixed(8));this.nw=true;this.d();},
+  m(k){const n=parseFloat(this.v)||0;if(k==="mc")this.mem=0;if(k==="mr"){this.v=String(this.mem);this.nw=true;}if(k==="m+")this.mem+=n;this.d();}
+};
+(function(){
+  const hdr=document.getElementById("calc-hdr"),el=document.getElementById("calc-el");
+  let drag=false,dx=0,dy=0;
+  hdr.addEventListener("pointerdown",e=>{
+    if(window.innerWidth<=768||e.target.tagName==="BUTTON")return;
+    drag=true;const r=el.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;
+    hdr.setPointerCapture(e.pointerId);
+  });
+  hdr.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const x=Math.max(8,Math.min(window.innerWidth-el.offsetWidth-8,e.clientX-dx));
+    const y=Math.max(8,Math.min(window.innerHeight-el.offsetHeight-8,e.clientY-dy));
+    el.style.left=x+"px";el.style.top=y+"px";el.style.right="auto";el.style.bottom="auto";
+  });
+  hdr.addEventListener("pointerup",()=>drag=false);
+})();
+
+window.addEventListener("DOMContentLoaded",()=>app.init());
+</script>
+</body>
+</html>
